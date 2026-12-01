@@ -1,6 +1,8 @@
 package de.it25a.planebook
 
-import de.it25a.planebook.persistence.PlaneTable
+import de.it25a.planebook.persistence.plane.PlaneRepository
+import de.it25a.planebook.persistence.plane.PlaneTable
+import de.it25a.planebook.persistence.plane.type.PlaneTypeTable
 import io.ktor.server.netty.EngineMain
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
@@ -13,8 +15,9 @@ fun main(args: Array<String>) {
     TransactionManager.manager.defaultIsolationLevel = Connection.TRANSACTION_SERIALIZABLE
 
     transaction {
-        SchemaUtils.create(PlaneTable)
+        SchemaUtils.create(PlaneTypeTable, PlaneTable)
     }
 
     EngineMain.main(args)
 }
+ 
