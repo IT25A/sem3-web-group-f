@@ -6,6 +6,13 @@
 **/build/
 !gradle/wrapper/gradle-wrapper.jar
 
+# ==========================================
+# Node.js
+# ==========================================
+node_modules/
+**/dist/
+npm-debug.log*
+
 # Gradle local configuration
 gradle-app.setting
 .gradle-cache/
