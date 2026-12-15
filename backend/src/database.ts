@@ -11,9 +11,12 @@ const defaultDatabasePath = resolve(
 );
 
 export function createDatabase(
-  filename = process.env.DATABASE_PATH
-    ? resolve(process.env.DATABASE_PATH)
-    : defaultDatabasePath,
+  filename =
+    process.env.DATABASE_PATH === ":memory:"
+      ? ":memory:"
+      : process.env.DATABASE_PATH
+        ? resolve(process.env.DATABASE_PATH)
+        : defaultDatabasePath,
 ): SqliteDatabase {
   if (filename !== ":memory:") {
     mkdirSync(dirname(filename), { recursive: true });
