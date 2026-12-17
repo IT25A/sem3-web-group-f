@@ -1,0 +1,44 @@
+\chapter{Einführung}\label{ch:einfuehrung}
+
+\section{Problemstellung und Ziel}\label{sec:problemstellung}
+
+Wer viel fliegt, verbringt oft mehrere Stunden in einem Flugzeug, erfährt aber meist nichts darüber, wer vorher darin saß oder was diese Menschen dort erlebt haben.
+Hotels und Restaurants haben für diesen Zweck Gästebücher, in denen Besucher ihre Erfahrungen teilen können.
+Dieses Konzept jedoch analog auf Flugzeuge zu übertragen, ist nicht praktikabel.
+Die Anzahl an Gästen ist einfach zu groß, sodass der zeitliche Aufwand in einem ohnehin bereits hoch terminierten Umfeld nicht tragbar ist.
+Auch sind Fluggäste innerhalb des Flugzeugs meistens ortsfest, ein zentrales Gästebuch müsste daher stets herumgereicht werden, was den Aufwand weiter erhöht.
+Von den physischen Einflüssen die dieses Buch aufgrund des hohen Gästedurchsatzes und der rauen Umgebung im Flugzeug erleiden würde sei an dieser Stelle einmal abgesehen.
+
+Eine digitale Lösung ist daher naheliegend.
+Ein solches, digitales Gästebuch hat diese Nachteile nicht oder zumindest in deutlich geringerem Maße.
+Es ist ortsunabhängig, kann von beliebig vielen Menschen gleichzeitig genutzt werden und ist nicht auf ein physisches Medium angewiesen.
+
+PlaneBook ist ein solches digitales Gästebuch für Flugzeuge.
+Die Idee zur Umsetzung soll unsere Basis für die Entwicklung einer Webanwendung sein, die eben genau das den Fluggästen ermöglicht: ihre Erfahrungen zu teilen und sich über vergangene Flüge auszutauschen.
+Hintergrund hierfür stellt das Modul Webprogrammierung dar, in welchem Rahmen auch diese Arbeit entstanden ist.
+In den folgenden Kapiteln werden die einzelnen Bestandteile der Anwendung vorgestellt und erläutert.
+
+Ziel der Arbeit ist es den Entwicklungsprozess zu skizzieren, wichtige Bausteine zu dokumentieren und einen Einblick in die Architekturentscheidungen zu geben.
+
+\section{Eignung als Webapplikation}\label{sec:eignung-webapplikation}
+
+Ein Gästebucheintrag entsteht für gewöhnlich spontan, etwa beim Boarding, nach der Landung oder wenn etwas besonders Schönes oder Schlechtes passiert ist.
+Eine Web-App lässt sich ohne Installation auf jedem Gerät mit Internetzugang nutzen, was die Einstiegshürde für die Nutzung deutlich senkt.
+Eine Synchronisierung der Daten ist unerlässlich, andernfalls erfüllt die Anwendung den Zweck eines Gästebuchs nicht.
+Der Web-App Ansatz unterstützt daher die Eignung, da die Daten zwangsläufig zentral auf einem Server gespeichert werden und mit den Web-Clients gemeinsam ausgespielt werden können.
+
+\section{Domäne}\label{sec:domaene}
+
+Die Domäne haben wir wie folgt definiert:
+
+\paragraph{PlaneBook} ist eine Webanwendung, die es Fluggästen ermöglicht, ihre Erfahrungen zu teilen und sich über vergangene Flüge auszutauschen.
+\paragraph{Plane} ist ein Flugzeug mit einer eindeutigen Kennung (Kennzeichen) und einem bestimmten Flugzeugtyp.
+\paragraph{PlaneType} ist ein Flugzeugtyp, der bestimmte Eigenschaften wie Hersteller und Modell aufweist.
+Eindeutig definiert wird er über den \acrfull{ICAO}-Code.
+\paragraph{GuestbookEntry} ist ein Eintrag in einem Gästebuch, der von einem Fluggast erstellt wurde.
+\paragraph{User} ist ein Fluggast, der sich in der Webanwendung registriert hat und Einträge in Gästebücher erstellen kann.
+
+\section{Disclaimer}\label{sec:disclaimer}
+
+Die App ist bewusst nicht für den produktiven Einsatz gedacht und entwickelt.
+Sie dient lediglich als technischer Prototyp und dient in erster Linie Lernzwecken.

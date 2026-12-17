@@ -327,4 +327,6 @@ TSWLatexianTemp*
 
 /.idea
 /auxil
-out/
+out/*
+
+!out/main.pdf
