@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('./fonts/Montserrat.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+:root {
+    --width-content: 1140px;
+    --gradient-bg: linear-gradient(to left, #0f0c29, #152331);
+    --gradient-emerald: linear-gradient(to top, #064e3b, #047857);
+    --gradient-error: linear-gradient(to top,#b91c1c,#ef4444);
+    --gradient-alert: linear-gradient(to top,#b45309,#f59e0b);
+    --color-btn-gray: #374151;
+    --color-btn-gray-hover: #4b5563;
+    --element-box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+html {
+    box-sizing: border-box;
+    position: relative;
+    overflow-y: scroll;
+
+    &::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: var(--gradient-bg);
+        z-index: -1;
+    }
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    overscroll-behavior: none;
+    background: var(--gradient-bg) no-repeat;
+    min-height: 100vh;
+}
+
+@layer components {
+
+    /* ── Layout ──────────────────────────────────────────────── */
+    .page-wrapper {
+        @apply min-h-screen;
+    }
+    .container-sm{
+        max-width: 512px;
+    }
+    .container-md,
+    .container-lg {
+        max-width: var(--width-content);
+        margin-inline: auto;
+    }
+
+    /* ── Surfaces ────────────────────────────────────────────── */
+    .card {
+        @apply bg-gray-800 rounded-3xl shadow;
+        transition: box-shadow 200ms ease-in-out;
+    }
+    .card:hover {
+        box-shadow: var(--element-box-shadow);
+    }
+    .notification {
+        @apply flex items-center fixed top-6 right-6 px-5 py-3 max-w-xs text-center gap-4 rounded-2xl text-white;
+        transform: translateX(150%);
+        transition: transform 0.4s ease;
+        z-index: 9999;
+        background: #1f2937;
+        box-shadow: var(--element-box-shadow);
+    }
+    .notification--visible {
+        transform: translateX(0);
+    }
+    .comparison-card {
+        @apply flex gap-4;
+        height: calc(100vh - 10rem);
+        width: 100%;
+    }
+
+    /* ── Typography ──────────────────────────────────────────── */
+    .t-primary   { @apply text-white; }
+    .t-secondary { @apply text-gray-300; }
+    .t-muted     { @apply text-gray-400; }
+    .t-faint     { @apply text-gray-400; }
+    .t-accent    { @apply text-emerald-700; }
+    .t-error     { @apply text-red-500; }
+    .t-alert     { @apply text-yellow-400; }
+    .t-success   { @apply text-green-400; }
+
+    /* ── Buttons ─────────────────────────────────────────────── */
+    .btn {
+        @apply transform hover:scale-90 text-white font-medium rounded-xl px-4 py-2 text-sm cursor-pointer disabled:opacity-50;
+        transition: 0.25s;
+    }
+    .btn-sm {
+        @apply transform hover:scale-90 text-white font-medium rounded-xl px-4 py-1 text-sm cursor-pointer disabled:opacity-50;
+        transition: 0.25s;
+    }
+    .btn-primary {
+        background: var(--gradient-emerald);
+        transition: 0.25s;
+    }
+    .btn-secondary {
+        background: var(--color-btn-gray);
+        transition: 0.25s;
+    }
+    .btn-secondary:hover { background: var(--color-btn-gray-hover); }
+    .btn-close {
+        @apply transform hover:scale-90 text-gray-500 hover:text-gray-300 text-xl leading-none cursor-pointer;
+        transition: 0.25s;
+    }
+    .btn-delete {
+        background: var(--gradient-error);
+    }
+
+    /* ── Form controls ───────────────────────────────────────── */
+    .input-field {
+        @apply border border-gray-600
+        rounded-xl px-3 py-2 bg-gray-700 text-white
+        text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700;
+    }
+
+    /* ── Icon styles ─────────────────────────────────────────── */
+    .icon {
+        @apply w-5 h-5;
+    }
+    .icon-white {
+        color: white;
+    }
+    .icon-delete,
+    .icon-edit {
+        @apply transform hover:scale-95 cursor-pointer;
+        color: white;
+        transition: 0.25s;
+    }
+    .icon-alert,
+    .icon-delete:hover {
+        @apply text-red-500;
+    }
+    .icon-edit:hover {
+        @apply text-gray-500;
+    }
+
+    /* ── Pill chips (category/sort filters) ──────────────────── */
+    .chip {
+        @apply px-3 py-1 rounded-full text-xs font-medium transition-colors text-gray-300 cursor-pointer;
+        background: var(--color-btn-gray);
+    }
+    .chip:hover { background: var(--color-btn-gray-hover); }
+    .chip-active {
+        @apply px-3 py-1 rounded-full text-xs font-medium transition-colors text-white cursor-pointer;
+        background: var(--gradient-emerald);
+    }
+
+    /* ── App shell (sidebar + main) ──────────────────────────── */
+    .app-layout {
+        @apply flex min-h-screen;
+        background: var(--gradient-bg);
+    }
+
+    /* ── Sidebar ─────────────────────────────────────────────── */
+    .sidebar {
+        @apply fixed top-0 left-0 h-screen overflow-y-auto bg-gray-800 border-r border-r-gray-700 flex flex-col gap-6 p-6;
+        width: 20%;
+        backdrop-filter: blur(8px);
+        z-index: 10;
+    }
+    .sidebar-logo {
+        @apply flex items-center gap-3;
+    }
+    .sidebar-logo-img {
+        @apply w-14 h-14 object-contain;
+    }
+    .sidebar-logo-text {
+        @apply text-2xl font-bold tracking-wide text-white;
+    }
+    .sidebar-nav {
+        @apply flex flex-col gap-1 flex-1;
+    }
+    .sidebar-nav-item {
+        @apply w-full text-left px-4 py-2.5 rounded-xl text-sm text-gray-400 font-medium transition-colors flex items-center gap-3 cursor-pointer;
+        transition: 0.25s;
+    }
+    .sidebar-nav-item:hover {
+        @apply bg-gray-700 text-white transform scale-95;
+    }
+    .sidebar-nav-item.active {
+        @apply bg-linear-to-t from-emerald-900/50 to-emerald-700/50;
+        color: #6ee7b7;
+    }
+    .sidebar-footer {
+        @apply flex justify-between pt-4 border-t border-t-gray-700;
+    }
+    .sidebar-user {
+        @apply flex items-center gap-3;
+    }
+    .sidebar-avatar {
+        @apply w-8 h-8 text-white rounded-full flex items-center justify-center text-sm font-bold shrink-0;
+        background: var(--gradient-emerald);
+    }
+    .sidebar-username {
+        @apply text-sm font-medium truncate text-white;
+    }
+    .sidebar-hamburger {
+        display: none;
+    }
+    .sidebar-overlay {
+        display: none;
+    }
+
+    /* ── Main content area ───────────────────────────────────── */
+    .main-content {
+        @apply flex-1 p-8 overflow-y-auto;
+        margin-left: 20%;
+    }
+    .main-header {
+        @apply flex items-center justify-between mb-6;
+    }
+    .footer-note{
+        @apply mt-8 text-sm text-white;
+    }
+}
+
+/* ── Responsive: icon-only sidebar between 768px and 1024px ─── */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .sidebar {
+        @apply w-20 p-3 items-center overflow-visible;
+    }
+    .sidebar-logo-text,
+    .sidebar-nav-label,
+    .sidebar-username {
+        @apply hidden;
+    }
+    .sidebar-logo {
+        @apply justify-center;
+    }
+    .sidebar-nav-item {
+        @apply justify-center w-auto px-4 py-2 relative;
+    }
+    .sidebar-nav-item .sidebar-nav-label {
+        @apply block absolute top-1/2 -translate-y-1/2 -translate-x-1 bg-gray-800 text-white text-sm font-medium whitespace-nowrap px-2.5 py-1 rounded-lg opacity-0 pointer-events-none;
+        left: calc(100% + 0.75rem);
+        box-shadow: var(--element-box-shadow);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+        z-index: 100;
+    }
+    .sidebar-nav-item:hover .sidebar-nav-label {
+        @apply opacity-100 translate-x-0 -translate-y-1/2;
+    }
+    .sidebar-footer {
+        @apply flex-col items-center gap-3;
+    }
+    .sidebar-user {
+        @apply justify-center;
+    }
+    .sidebar-options {
+        @apply flex-col;
+    }
+    .main-content {
+        @apply ml-20;
+    }
+}
+
+/* ── Responsive: hamburger sidebar below 768px ─────────────── */
+@media (max-width: 768px) {
+    .sidebar-logo {
+        @apply mt-16;
+    }
+    .sidebar-hamburger {
+        @apply flex items-center justify-center fixed top-4 left-4 z-50 w-10 h-10 rounded-xl bg-gray-800 text-white border border-gray-700 cursor-pointer;
+        box-shadow: var(--element-box-shadow);
+        transition: background 0.2s;
+    }
+    .sidebar-hamburger:hover {
+        @apply bg-gray-700;
+    }
+
+    .sidebar-overlay {
+        @apply block fixed inset-0 bg-black/60 z-20 backdrop-blur-xs;
+    }
+
+    .sidebar {
+        @apply w-70 z-30;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    .sidebar--open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        @apply ml-0 pt-20;
+    }
+    .comparison-card {
+        @apply flex-col h-auto;
+    }
+}
