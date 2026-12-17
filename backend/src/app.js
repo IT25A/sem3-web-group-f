@@ -5,8 +5,9 @@ const session = require("express-session")
 const cors = require("cors");
 const usersRouter = require("./modules/users/users.router");
 const authRouter = require("./modules/auth/auth.router");
-const subscriptionRouter = require("./modules/subscription/subscription.router");
-const notificationRouter = require("./modules/notification/notification.router");
+const planeTypeRouter = require("./modules/planeType/planeType.router");
+const planesRouter = require("./modules/planes/planes.router");
+const guestbookRouter = require("./modules/guestbookEntries/guestbookEntries.router");
 
 const app = express();
 
@@ -22,8 +23,9 @@ app.use(cors());
 
 app.use("/api/users", usersRouter);
 app.use("/api/auth", authRouter);
-app.use("/api/subscriptions", subscriptionRouter);
-app.use("/api/notifications", notificationRouter);
+app.use("/api/planeType", planeTypeRouter);
+app.use("/api/planes", planesRouter);
+app.use("/api/guestbookEntries", guestbookRouter);
 
 app.get("/api/health", async (_req, res) => {
 	try {

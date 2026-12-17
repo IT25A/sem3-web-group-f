@@ -1,8 +1,9 @@
 const sqlite3 = require("sqlite3")
 const { storage } = require("../configs/db");
 const createUsersTable = require("./tables/users");
-const createSubscriptionTable = require("./tables/subscriptionModel");
-const createNotificationsTable = require("./tables/notification");
+const createPlaneTypeTable = require("./tables/planeType");
+const createPlanesTable = require("./tables/planes");
+const createGuestbookEntriesTable = require("./tables/guestbookEntries");
 
 const db = new sqlite3.Database(storage, (err) => {
 	if (err) {
@@ -14,8 +15,9 @@ const db = new sqlite3.Database(storage, (err) => {
 db.serialize();
 db.exec("PRAGMA foreign_keys = ON")
 createUsersTable(db)
-createSubscriptionTable(db)
-createNotificationsTable(db)
+createPlaneTypeTable(db)
+createPlanesTable(db)
+createGuestbookEntriesTable(db)
 console.log("Connected to database")
 
 const run = (sql, params = []) =>
