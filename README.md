@@ -1,9 +1,7 @@
 <div align="center">
-  <img src="frontend/src/assets/logo.png" width="150" alt="PENNYwise Logo">
+  # PlaneBook
 
-  # PENNYwise Spending Tracker
-
-  **Track, manage, and optimize your subscriptions — all in one place.**
+  **Planes are cool. We love planes.**
 
   ![Node](https://img.shields.io/badge/node-%3E%3D23-green)
   ![Stack](https://img.shields.io/badge/stack-Express%20%2B%20React-blueviolet)
@@ -14,12 +12,7 @@
 
 ## Features
 
-- **Dashboard** — Get a quick overview of your monthly spending
-- **Subscription Management** — Add, edit, and remove subscriptions with ease
-- **Analytics** — Visualize spending trends
-- **Savings** — Identify opportunities to cut costs
-- **Comparison** — Compare subscription plans side by side
-- **Notifications** — Stay on top of upcoming renewals and changes
+- **Planes**: We have planes ’cause they are cool cool cool
 
 ---
 
@@ -65,7 +58,6 @@ Open your browser at **http://localhost:5173/**
 | Command         | Description                                    |
 |-----------------|------------------------------------------------|
 | `npm run dev`   | Start frontend and backend in development mode |
-| `node --test`   | Run all tests                                  |
 | `npm run build` | Build the frontend for production              |
 
 ---
