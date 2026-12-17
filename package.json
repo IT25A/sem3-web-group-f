@@ -1,13 +1,12 @@
 {
-  "name": "subscription-manager",
+  "name": "planebook",
   "version": "0.0.1",
   "private": true,
   "scripts": {
     "install:all": "npm --prefix backend ci && npm --prefix frontend ci",
     "dev": "concurrently -n backend,frontend -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
     "preview": "concurrently -n backend,frontend \"npm --prefix backend start\" \"npm --prefix frontend run preview\"",
-    "build": "npm --prefix frontend run build",
-    "test": "npm --prefix backend test && npm --prefix frontend test"
+    "build": "npm --prefix frontend run build"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
