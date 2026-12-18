@@ -25,30 +25,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-router.put("/budget", async (req, res) => {
-  if (!req.session.userId) {
-    return res.status(401).json({ error: "User not logged in" });
-  }
-  const { budget } = req.body;
-  if (budget == null) {
-    return res.status(400).json({ error: "Budget is required" });
-  }
-  if ( typeof budget != "number" || budget < 0) {
-    return res.status(400).json({ error: "Budget is invalid" });
-  }
-  try {
-    const result = await service.setBudget(budget, req.session.userId);
-    if (result.changes === 0) {
-      return res.status(404).json({ error: "User not found" });
-    }
-    res.status(200).json({ budget });
-  }
-  catch (err) {
-    console.error("update budget error:", err);
-    res.status(500).json({ error: "Failed to update budget" });
-  }
-})
-
 router.delete("/", async (req, res) => {
   if (!req.session.userId) {
     return res.status(401).json({ error: "User not logged in" });

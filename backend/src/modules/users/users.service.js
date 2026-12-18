@@ -4,6 +4,14 @@ const { run, get, all } = require("../../database");
 class ConflictError extends Error {}
 class InvalidCredentialsError extends Error {}
 
+/**
+ * Creates a User with encrypted password
+ * @param param0
+ * @param param0.username
+ * @param param0.email
+ * @param param0.password
+ * @returns promise with created user
+ */
 async function createUser({ username, email, password }) {
 	const hashedPassword = bcrypt.hashSync(password, 10);
 	try {
@@ -18,10 +26,21 @@ async function createUser({ username, email, password }) {
 	}
 }
 
+/**
+ * Returns a single User by ID for verification
+ * @param id
+ * @returns promise with a single user
+ */
 async function findById(id) {
 	return get("SELECT ID, USERNAME, EMAIL, BUDGET FROM Users WHERE ID = ?",[id])
 }
 
+/**
+ * Verifies valid user login
+ * @param username
+ * @param password
+ * @returns promise with data of logged in user
+ */
 async function verifyCredentials(username, password) {
 	const user = await get("SELECT id, username, email, password, budget FROM Users WHERE USERNAME = ?", [username])
 	if (!user || !bcrypt.compareSync(password, user.password)) {
@@ -30,15 +49,15 @@ async function verifyCredentials(username, password) {
 	return {id: user.id, username: user.username, email: user.email, budget: user.budget};
 }
 
-async function setBudget(budget, id) {
-	const {changes} = await run("UPDATE Users SET budget = ? WHERE id = ?", [budget, id]);
-	return {budget, changes};
-}
-
+/**
+ * Deletes a user
+ * @param id
+ * @returns promise with ID of deleted user and number of changes
+ */
 async function deleteUser( id ) {
 		const {changes} = await run("DELETE FROM Users WHERE id = ?",
 				[id]);
 		return {id, changes};
 }
 
-module.exports = {createUser, ConflictError, findById, verifyCredentials, InvalidCredentialsError, setBudget, deleteUser};
+module.exports = {createUser, ConflictError, findById, verifyCredentials, InvalidCredentialsError, deleteUser};
