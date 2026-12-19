@@ -9,24 +9,47 @@ body {
     background-color: #0E4C92;
     padding: 5px;
     margin: 0 0 20px;
-    height: 55px
+    height: 55px;
+}
+.header-center{
+    flex: 1;
+    text-align: center;
+}
+.buttons-right{
+
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;    /* Buttons bleiben ganz rechts */
+    gap: 10px;
+}
+.UserName{
+    position: fixed;
+    right: 20px;
 }
 .headline {
     color: white;
     font-size: 31px;
     margin: 0;
     font-family: sans-serif;
+    flex: 1;
+}
+.headline-name {
+    color: white;
+    font-size: 28px;
+    margin: 0;
+    font-family: sans-serif;
 }
 .container {
     display: flex;
     justify-content: center;
-    width: 200px;
-    height: 250px;
+    width: 250px;
+    height: 300px;
     background-color: #00A8E1;
-    border-radius: 20px;
+    border-radius: 25px;
     box-sizing: border-box;
-    margin-left: 50%;
-    margin-right: 50%;
+    margin-left: auto;
+    margin-right: auto;
+
 }
 .box{
     display: flex;
@@ -34,6 +57,26 @@ body {
     max-width: 200px;
     place-items: center;
     gap: 3px;
+
+}
+.box-Dash{
+    display: flex;
+    flex-direction: column;
+    place-items: center;
+    gap: 3px;
+
+}
+.container-Dash{
+    display: flex;
+    justify-content: center;
+    width: 80%;
+    height: 31mm;
+    background-color: #00A8E1;
+    border-radius: 25px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+    margin-down: 25px;
 
 }
 .register-box{
@@ -50,4 +93,24 @@ body {
 }
 .text{
     color: white;
+}
+.plane-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: #f4f6f8;
+    border: 1px solid #e0e4e8;
+    border-radius: 50px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.plane-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Abstand zwischen den einzelnen Blasen */
 }

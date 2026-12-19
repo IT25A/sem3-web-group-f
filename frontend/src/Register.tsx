@@ -1,10 +1,15 @@
 import './App.css'
 import Header from "./Header.tsx";
-import {useState} from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Registration({ onSuccess }) {
-    const [form, setForm] = useState({ username: "", email: "", password: "" });
+    const [form, setForm] = useState({
+        username: "",
+        email: "",
+        password: "",
+        repeatPassword: "",
+    });
     const [message, setMessage] = useState(null);
     const navigate = useNavigate();
 
@@ -14,26 +19,35 @@ function Registration({ onSuccess }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setMessage(null);
+
+        // Prüfen, ob beide Passwörter übereinstimmen
+        if (form.password !== form.repeatPassword) {
+            setMessage({ type: "error", text: "Passwords do not match" });
+            return;
+        }
+
         try {
+            // repeatPassword nicht mit an das Backend senden
+            const { username, email, password } = form;
             const res = await fetch("/api/users", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(form),
+                body: JSON.stringify({ username, email, password }),
             });
             const data = await res.json();
             if (!res.ok) {
                 setMessage({ type: "error", text: data.error });
             } else {
                 setMessage({ type: "success", text: `User "${data.username}" created (id: ${data.id})` });
-                setForm({ username: "", email: "", password: "" });
+                setForm({ username: "", email: "", password: "", repeatPassword: "" });
                 onSuccess?.();
                 navigate("/login", { replace: true });
-
             }
         } catch {
             setMessage({ type: "error", text: "Could not reach the server" });
         }
     };
+
     return (
         <>
             <Header />
@@ -67,6 +81,15 @@ function Registration({ onSuccess }) {
                             required
                             className="input-field"
                         />
+                        <input
+                            name="repeatPassword"
+                            type="password"
+                            placeholder="Repeat password"
+                            value={form.repeatPassword}
+                            onChange={handleChange}
+                            required
+                            className="input-field"
+                        />
                         <button type="submit">
                             Create user
                         </button>
@@ -79,6 +102,7 @@ function Registration({ onSuccess }) {
                 </div>
             </div>
         </>
-    )
+    );
 }
+
 export default Registration;
