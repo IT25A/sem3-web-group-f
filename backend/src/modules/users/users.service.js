@@ -60,4 +60,22 @@ async function deleteUser( id ) {
 		return {id, changes};
 }
 
-module.exports = {createUser, ConflictError, findById, verifyCredentials, InvalidCredentialsError, deleteUser};
+/**
+ * Updates username
+ * @param name
+ * @param id
+ * @returns promise with ID of changed entry and number of changes
+ */
+async function updateName(name, id) {
+	try {
+		const { changes } = await run("UPDATE Users SET username = ? WHERE id = ?", [name, id]);
+		return { id, changes };
+	} catch (err) {
+		if (err.message.includes("UNIQUE constraint failed")) {
+			throw new ConflictError("Username already taken");
+		}
+		throw err;
+	}
+}
+
+module.exports = {createUser, ConflictError, findById, verifyCredentials, InvalidCredentialsError, deleteUser, updateName};
