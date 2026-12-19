@@ -2,6 +2,7 @@ import './App.css';
 import Header from "./Header.tsx";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import type {MessageState} from "./domain/states.ts";
 
 function UserSettings() {
     const navigate = useNavigate();
@@ -10,10 +11,10 @@ function UserSettings() {
     const [saving, setSaving] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [showConfirmDelete, setShowConfirmDelete] = useState(false);
-    const [message, setMessage] = useState(null);
+    const [message, setMessage] = useState<MessageState>(null);
 
     // 1. Benutzernamen ändern -> PUT /api/users
-    const handleUpdateName = async (e) => {
+    const handleUpdateName = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setSaving(true);
         setMessage(null);

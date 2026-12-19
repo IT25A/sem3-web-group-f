@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import WelcomePage from "./WelcomePage.tsx";
-import Dashboard from "./Dahsboard.tsx";
+import Dashboard from "./Dashboard.tsx";
 import UserSetting from "./UserSettings.tsx";
 import LoginPage from "./LoginPage.tsx";
 import Registration from "./Register.tsx";

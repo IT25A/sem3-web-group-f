@@ -2,12 +2,15 @@ import './App.css';
 import Header from "./Header.tsx";
 import { useEffect, useState } from "react";
 import {useNavigate} from "react-router-dom";
+import * as React from "react";
+import type {Plane, PlaneType} from "./domain/objects.ts";
+import type {MessageState} from "./domain/states.ts";
 
 function Dashboard() {
-    const [planes, setPlanes] = useState([]);
-    const [planeTypes, setPlaneTypes] = useState([]);
+    const [planes, setPlanes] = useState<Plane[]>([]);
+    const [planeTypes, setPlaneTypes] = useState<PlaneType[]>([]);
     const [loading, setLoading] = useState(true);
-    const [message, setMessage] = useState(null);
+    const [message, setMessage] = useState<MessageState>(null);
     const navigate = useNavigate();
 
     const [openPlaneModal, setOpenPlaneModal] = useState(false);
@@ -20,7 +23,6 @@ function Dashboard() {
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
-        setLoading(true);
         Promise.all([
             fetch("/api/planes", { credentials: "include" }).then(async (res) => {
                 if (!res.ok) {
@@ -46,7 +48,7 @@ function Dashboard() {
     }, []);
 
     // 1. Neuen Plane Type hinzufügen -> POST /api/plane-types
-    const handleAddPlaneType = async (e) => {
+    const handleAddPlaneType = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setSaving(true);
         setMessage(null);
@@ -85,7 +87,7 @@ function Dashboard() {
     };
 
     // 2. Neues Flugzeug hinzufügen -> POST /api/planes
-    const handleAddPlane = async (e) => {
+    const handleAddPlane = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setSaving(true);
         setMessage(null);
@@ -121,9 +123,9 @@ function Dashboard() {
     };
 
     // 3. Flugzeug löschen -> DELETE /api/planes/:id
-    const handleDeletePlane = async (id, registration) => {
+    const handleDeletePlane = async (registration: string) => {
         try {
-            const res = await fetch(`/api/planes/${id}`, {
+            const res = await fetch(`/api/planes/${registration}`, {
                 method: "DELETE",
                 credentials: "include",
             });
@@ -132,20 +134,16 @@ function Dashboard() {
                 setMessage({ type: "error", text: data.error || "Error deleting plane." });
                 return;
             }
-            setPlanes((prev) => prev.filter((p) => (p.id ?? p.registration) !== id));
+            setPlanes((prev) => prev.filter((p) => (p.registration) !== registration));
             setMessage({ type: "success", text: `"${registration}" deleted.` });
         } catch {
             setMessage({ type: "error", text: "Network error." });
         }
     };
 
-    const getPlaneType = (plane) => {
-        const typeCode = plane.type ?? plane.icaoName ?? plane.icao;
-        const found = planeTypes.find((t) => (t.icaoName ?? t.icao) === typeCode);
-        if (found) {
-            return { icaoName: found.icaoName ?? found.icao, manufacturer: found.manufacturer };
-        }
-        return { icaoName: typeCode, manufacturer: plane.manufacturer ?? "" };
+    const getPlaneType = (plane: Plane) => {
+        console.log(plane, planeTypes)
+        return planeTypes.find((pt) => pt.icaoName == plane.type) || { icaoName: plane.type, manufacturer: "" };
     };
 
     return (
@@ -201,7 +199,7 @@ function Dashboard() {
                                 const pType = getPlaneType(plane);
                                 return (
                                     <li
-                                        key={plane.id ?? plane.registration}
+                                        key={plane.registration}
                                         style={{
                                             display: "flex",
                                             justifyContent: "space-between",
@@ -222,7 +220,7 @@ function Dashboard() {
                                         <button
                                             className="button"
                                             type="button"
-                                            onClick={() => handleDeletePlane(plane.id ?? plane.registration, plane.registration)}
+                                            onClick={() => handleDeletePlane(plane.registration)}
                                         >
                                             Delete
                                         </button>
@@ -283,9 +281,9 @@ function Dashboard() {
                             >
                                 <option value="">Choose plane type…</option>
                                 {planeTypes.map((t) => {
-                                    const code = t.icaoName ?? t.icao;
+                                    const code = t.icaoName;
                                     return (
-                                        <option key={t.id ?? code} value={code}>
+                                        <option key={code} value={code}>
                                             {code} – {t.manufacturer}
                                         </option>
                                     );

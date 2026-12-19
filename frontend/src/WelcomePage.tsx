@@ -1,7 +1,6 @@
 import './App.css'
-import { useState } from "react";
 import Header from "./Header.tsx";
-import { useNavigate } from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 
 function WelcomePage() {

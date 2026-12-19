@@ -2,6 +2,8 @@ import './App.css';
 import Header from "./Header.tsx";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import type {MessageState} from "./domain/states.ts";
+import type {GuestbookEntry} from "./domain/objects.ts";
 
 function PlaneGuestbook() {
     // Liest z. B. "D-AIXA" aus der Route "/planes/:registration"
@@ -9,18 +11,17 @@ function PlaneGuestbook() {
     const navigate = useNavigate();
     const planeRegistration = (registration ?? "").trim().toUpperCase();
 
-    const [entries, setEntries] = useState([]);
+    const [entries, setEntries] = useState<GuestbookEntry[]>([]);
     const [loading, setLoading] = useState(true);
-    const [message, setMessage] = useState(null);
+    const [message, setMessage] = useState<MessageState>(null);
 
     const [form, setForm] = useState({ content: "", flightNumber: "" });
     const [saving, setSaving] = useState(false);
-    const [deletingId, setDeletingId] = useState(null);
+    const [deletingId, setDeletingId] = useState<number | null>(null);
 
     // 1. Gästebucheinträge für dieses Flugzeug laden
     useEffect(() => {
         if (!planeRegistration) return;
-        setLoading(true);
 
         fetch("/api/guestbookEntries?planeRegistration="+planeRegistration, {
             credentials: "include",
@@ -38,7 +39,7 @@ function PlaneGuestbook() {
     }, [planeRegistration]);
 
     // 2. Neuen Eintrag absenden -> POST /api/guestbookEntries
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setSaving(true);
         setMessage(null);
@@ -75,7 +76,7 @@ function PlaneGuestbook() {
     };
 
     // 3. Einzelnen Eintrag löschen -> DELETE /api/guestbookEntries/:id
-    const handleDelete = async (id) => {
+    const handleDelete = async (id: number) => {
         setDeletingId(id);
         setMessage(null);
 
@@ -194,13 +195,13 @@ function PlaneGuestbook() {
                                         }}
                                     >
                                         <span>
-                                            <strong>{entry.username ?? `User #${entry.userId}`}</strong>
+                                            <strong>{`User #${entry.userId}`}</strong>
                                             {entry.flightNumber && ` • Flight ${entry.flightNumber}`}
                                         </span>
                                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                                            {entry.createdAt && (
+                                            {entry.date && (
                                                 <span>
-                                                    {new Date(entry.createdAt).toLocaleString()}
+                                                    {new Date(entry.date).toLocaleString()}
                                                 </span>
                                             )}
                                             <button

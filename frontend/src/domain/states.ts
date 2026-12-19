@@ -1,0 +1,1 @@
+export type MessageState = { type: string, text: string} | null

@@ -2,21 +2,22 @@ import './App.css'
 import Header from "./Header.tsx";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import type {MessageState} from "./domain/states.ts";
 
-function Registration({ onSuccess }) {
+function Registration() {
     const [form, setForm] = useState({
         username: "",
         email: "",
         password: "",
         repeatPassword: "",
     });
-    const [message, setMessage] = useState(null);
+    const [message, setMessage] = useState<MessageState>(null);
     const navigate = useNavigate();
 
-    const handleChange = (e) =>
-        setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const handleChange = (field: keyof typeof form, e: React.ChangeEvent<HTMLInputElement>) =>
+        setForm((prev) => ({ ...prev, [field]: e.currentTarget.value }));
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setMessage(null);
 
@@ -40,7 +41,6 @@ function Registration({ onSuccess }) {
             } else {
                 setMessage({ type: "success", text: `User "${data.username}" created (id: ${data.id})` });
                 setForm({ username: "", email: "", password: "", repeatPassword: "" });
-                onSuccess?.();
                 navigate("/login", { replace: true });
             }
         } catch {
@@ -59,7 +59,7 @@ function Registration({ onSuccess }) {
                             name="username"
                             placeholder="Username"
                             value={form.username}
-                            onChange={handleChange}
+                            onChange={(e) => handleChange("username", e)}
                             required
                             className="input-field"
                         />
@@ -68,7 +68,7 @@ function Registration({ onSuccess }) {
                             type="email"
                             placeholder="Email"
                             value={form.email}
-                            onChange={handleChange}
+                            onChange={(e) => handleChange("email", e)}
                             required
                             className="input-field"
                         />
@@ -77,7 +77,7 @@ function Registration({ onSuccess }) {
                             type="password"
                             placeholder="Password"
                             value={form.password}
-                            onChange={handleChange}
+                            onChange={(e) => handleChange("password", e)}
                             required
                             className="input-field"
                         />
@@ -86,7 +86,7 @@ function Registration({ onSuccess }) {
                             type="password"
                             placeholder="Repeat password"
                             value={form.repeatPassword}
-                            onChange={handleChange}
+                            onChange={(e) => handleChange("repeatPassword", e)}
                             required
                             className="input-field"
                         />

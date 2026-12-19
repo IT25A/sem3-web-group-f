@@ -2,16 +2,17 @@ import {useState} from "react";
 import './App.css'
 import Header from "./Header.tsx";
 import { useNavigate } from "react-router-dom";
+import type {MessageState} from "./domain/states.ts";
 
 function LoginPage() {
     const [form, setForm] = useState({ username: "", password: "" });
-    const [message, setMessage] = useState(null);
+    const [message, setMessage] = useState<MessageState>(null);
     const navigate = useNavigate();
 
-    const handleChange = (e) =>
-        setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const handleChange = (field: keyof typeof form, e: React.ChangeEvent<HTMLInputElement>) =>
+        setForm((prev) => ({ ...prev, [field]: e.target.value }));
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setMessage(null);
         try {
@@ -44,7 +45,7 @@ function LoginPage() {
                                  name="username"
                                  placeholder="Username"
                                  value={form.username}
-                                 onChange={handleChange}
+                                 onChange={(e) => handleChange("username", e)}
                                  required
                                  className="input-field"
                              />
@@ -52,7 +53,7 @@ function LoginPage() {
                                     name="password"
                                     type="password"
                                     placeholder="Password"
-                                    value={form.password} onChange={handleChange}
+                                    value={form.password} onChange={(e) => handleChange("password", e)}
                                     required
                                     className="input-field"
                              />
@@ -60,6 +61,11 @@ function LoginPage() {
                              <button className="button" type="submit">Login</button>
                              <button className="button" type="button" onClick={() => navigate("/Register")}>Register</button>
                              </form>
+                             {message && (
+                                 <p className={`mt-4 text-sm ${message.type === "error" ? "t-error" : "t-success"}`}>
+                                     {message.text}
+                                 </p>
+                             )}
                         </div>
                      </div>
         </>

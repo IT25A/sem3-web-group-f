@@ -4,7 +4,7 @@ class ConflictError extends Error {}
 class InvalidTypeError extends Error {}
 
 const SELECT_PLANE = `
-  SELECT p.registration, t.icaoName, t.manufacturer
+  SELECT p.registration, p.type, t.manufacturer
   FROM Planes p JOIN PlaneType t ON t.icaoName = p.type`;
 
 
