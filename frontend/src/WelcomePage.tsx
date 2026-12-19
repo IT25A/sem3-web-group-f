@@ -3,11 +3,11 @@ import { useState } from "react";
 import Header from "./Header.tsx";
 
 function Login({ onLogin }) {
-    const [form, setForm] = useState({ username: "", password: "" });
+    const [form, setForm] = useState({username: "", password: ""});
     const [message, setMessage] = useState(null);
 
     const handleChange = (e) =>
-        setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+        setForm((prev) => ({...prev, [e.target.name]: e.target.value}));
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -15,20 +15,21 @@ function Login({ onLogin }) {
         try {
             const res = await fetch("/api/auth/login", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {"Content-Type": "application/json"},
                 body: JSON.stringify(form),
             });
             const data = await res.json();
             if (!res.ok) {
-                setMessage({ type: "error", text: data.error });
+                setMessage({type: "error", text: data.error});
             } else {
-                setMessage({ type: "success", text: `User "${data.username}" logged in` });
+                setMessage({type: "success", text: `User "${data.username}" logged in`});
                 onLogin(data);
             }
         } catch {
-            setMessage({ type: "error", text: "Could not reach the server" });
+            setMessage({type: "error", text: "Could not reach the server"});
         }
     };
+}
 
 function WelcomePage() {
 
@@ -63,4 +64,4 @@ function WelcomePage() {
   )
 }
 
-export default WelcomePage}
+export default WelcomePage
