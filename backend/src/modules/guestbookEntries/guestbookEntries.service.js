@@ -40,12 +40,13 @@ async function findById(id) {
  * @returns Promise of a list of entries
  */
 async function findAll(planeRegistration) {
-	const where = planeRegistration ? " WHERE planeRegistration = ?" : "";
+	const where = planeRegistration ? " WHERE g.planeRegistration = ?" : "";
 	const params = planeRegistration ? [planeRegistration] : [];
 	return all(
-		`SELECT id, content, userId, date, flightNumber, planeRegistration
-		 FROM GuestbookEntries${where} ORDER BY date DESC, id DESC`,
-		params
+			`SELECT g.id, g.content, g.userId, u.username, g.date, g.flightNumber, g.planeRegistration
+			 FROM GuestbookEntries g JOIN Users u ON u.id = g.userId${where}
+			 ORDER BY g.date DESC, g.id DESC`,
+			params
 	);
 }
 
