@@ -6,7 +6,8 @@ const router = Router();
 function inputFlightNumber(value) {
 	if (value == null || value === "") return { ok: true, value: null };
 	if (typeof value !== "string" || value.trim().length > 10) return { ok: false };
-	return { ok: true, value: value.trim().toUpperCase() };
+	const flightNumber = value.trim().toUpperCase();
+	return { ok: true, value: flightNumber || null };
 }
 
 router.post("/", async (req, res) => {
@@ -14,21 +15,28 @@ router.post("/", async (req, res) => {
 		return res.status(401).json({ error: "User not logged in" });
 	}
 
-	const { content, flightNumber } = req.body ?? {};
+	const { content, flightNumber, planeRegistration } = req.body ?? {};
 	const text = typeof content === "string" ? content.trim() : "";
 	const flight = inputFlightNumber(flightNumber);
+	const registration =
+		typeof planeRegistration === "string" ? planeRegistration.trim().toUpperCase() : "";
 
-	if (!text || !flight.ok) {
-		return res.status(400).json({ error: "Content is required, flightNumber must be a string (max 10 chars)" });
+	if (!text || !flight.ok || !registration || registration.length > 6) {
+		return res.status(400).json({
+			error: "Content and planeRegistration are required; flightNumber must be a string (max 10 chars)"
+		});
 	}
 	try {
 		const entry = await service.createEntry({
-			content: text, userId: req.session.userId, flightNumber: flight.value
+			content: text,
+			userId: req.session.userId,
+			flightNumber: flight.value,
+			planeRegistration: registration
 		});
 		res.status(201).json(entry);
 	}
 	catch (err) {
-		if (err instanceof service.InvalidUserError) {
+		if (err instanceof service.InvalidReferenceError) {
 			return res.status(400).json({ error: err.message });
 		}
 		console.error("Create entry error:", err);
@@ -42,7 +50,13 @@ router.get("/", async (req, res) => {
 	}
 
 	try {
-		const entry = await service.findAll();
+		const planeRegistration = req.query.planeRegistration;
+		if (planeRegistration !== undefined && typeof planeRegistration !== "string") {
+			return res.status(400).json({ error: "planeRegistration must be a string" });
+		}
+		const entry = await service.findAll(
+			typeof planeRegistration === "string" ? planeRegistration.trim().toUpperCase() : undefined
+		);
 		res.status(200).json(entry);
 	}
 	catch (err) {
@@ -89,7 +103,7 @@ router.put("/:id", async (req, res) => {
 		return res.status(401).json({ error: "User not logged in" });
 	}
 
-	const { content, flightNumber } = req.body;
+	const { content, flightNumber } = req.body ?? {};
 	const text = typeof content === "string" ? content.trim() : "";
 	const flight = inputFlightNumber(flightNumber);
 

@@ -4,12 +4,13 @@ const service = require("../users/users.service");
 const router = Router();
 
 router.post("/login",  async(req, res) => {
-	const { username, password } = req.body;
-	if (!username || !password) {
+	const { username, password } = req.body ?? {};
+	const name = typeof username === "string" ? username.trim() : "";
+	if (!name || typeof password !== "string" || !password) {
 		return res.status(400).json({ error: "Username and password are required" });
 	}
 	try {
-		const user = await service.verifyCredentials(username, password);
+		const user = await service.verifyCredentials(name, password);
 		req.session.regenerate((err) => {
 			if (err) return res.status(500).json({ error: "Login failed" });
 			req.session.userId = user.id;
@@ -38,7 +39,7 @@ router.get("/session", async (req, res) => {
 		return res.status(401).json({ error: "no user logged in" });
 	}
 	try {
-		let user = await service.findById(req.session.userId)
+		const user = await service.findById(req.session.userId);
 		if (!user) {
 			return res.status(401).json({error: "No user logged in"});
 		}

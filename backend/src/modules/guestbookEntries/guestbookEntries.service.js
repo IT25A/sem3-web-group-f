@@ -1,22 +1,24 @@
 const { run, get, all } = require("../../database");
 
-class InvalidUserError extends Error {}
+class InvalidReferenceError extends Error {}
 
 /**
- * Inserts a 'GuestbookEntry' into the atabase
+ * Inserts a guestbook entry.
  * @param data the payload
  * @param data.content the message the user provided
  * @returns promise of the created entry
  */
-async function createEntry({ content, userId, flightNumber }) {
+async function createEntry({ content, userId, flightNumber, planeRegistration }) {
 	const date = new Date().toISOString().slice(0, 10);
 	try {
-		const { lastID } = await run("INSERT INTO GuestbookEntries (content, userId, date, flightNumber) VALUES (?, ?, ?, ?)",
-				[content, userId, date, flightNumber]);
-		return { id: lastID, content, userId, date, flightNumber };
+		const { lastID } = await run(
+			"INSERT INTO GuestbookEntries (content, userId, date, flightNumber, planeRegistration) VALUES (?, ?, ?, ?, ?)",
+			[content, userId, date, flightNumber, planeRegistration]
+		);
+		return { id: lastID, content, userId, date, flightNumber, planeRegistration };
 	} catch (err) {
 		if (err.message.includes("FOREIGN KEY constraint failed")) {
-			throw new InvalidUserError("User does not exist");
+			throw new InvalidReferenceError("User or plane does not exist");
 		}
 		throw err;
 	}
@@ -29,17 +31,22 @@ async function createEntry({ content, userId, flightNumber }) {
  */
 async function findById(id) {
 	return await get(
-			"SELECT id, content, userId, date, flightNumber FROM GuestbookEntries WHERE id = ?", [id]);
+			"SELECT id, content, userId, date, flightNumber, planeRegistration FROM GuestbookEntries WHERE id = ?", [id]);
 }
 
 /**
- * Returns all Guestbook entries for a plane
- * @param registration
- * @returns Promise of a list of entries for a specific plane
+ * Returns all guestbook entries, optionally filtered by plane registration.
+ * @param planeRegistration
+ * @returns Promise of a list of entries
  */
-async function findAll(registration) {
+async function findAll(planeRegistration) {
+	const where = planeRegistration ? " WHERE planeRegistration = ?" : "";
+	const params = planeRegistration ? [planeRegistration] : [];
 	return all(
-			"SELECT id, content, userId, date, flightNumber FROM GuestbookEntries WHERE planeRegistration = ? ORDER BY date DESC, id DESC");
+		`SELECT id, content, userId, date, flightNumber, planeRegistration
+		 FROM GuestbookEntries${where} ORDER BY date DESC, id DESC`,
+		params
+	);
 }
 
 /**
@@ -49,7 +56,9 @@ async function findAll(registration) {
  */
 async function findByUser(userId) {
 	return all(
-			"SELECT id, content, userId, date, flightNumber FROM GuestbookEntries WHERE userId = ? ORDER BY date DESC, id DESC", [userId]);
+		"SELECT id, content, userId, date, flightNumber, planeRegistration FROM GuestbookEntries WHERE userId = ? ORDER BY date DESC, id DESC",
+		[userId]
+	);
 }
 
 
@@ -81,4 +90,4 @@ async function deleteEntry({ id, userId }) {
 	return { id, changes };
 }
 
-module.exports = { createEntry, findById, findAll, findByUser, updateEntry, deleteEntry, InvalidUserError };
+module.exports = { createEntry, findById, findAll, findByUser, updateEntry, deleteEntry, InvalidReferenceError };
