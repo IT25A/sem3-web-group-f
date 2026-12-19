@@ -189,32 +189,22 @@ function Dashboard() {
 
                     {loading && <p>Loading planes...</p>}
 
-                    {!loading && planes.length === 0 && (
-                        <p>No planes yet.</p>
-                    )}
-                    <div className="plane-item">
                     {!loading && planes.length > 0 && (
-                        <ul style={{ listStyle: "none", padding: 0, width: "100%" }}>
+                        <ul className="plane-list">
                             {planes.map((plane) => {
                                 const pType = getPlaneType(plane);
                                 return (
-                                    <li
-                                        key={plane.registration}
-                                        style={{
-                                            display: "flex",
-                                            justifyContent: "space-between",
-                                            alignItems: "center",
-                                            padding: "10px",
-                                            borderBottom: "1px solid #ccc",
-                                        }}
-                                    >
+                                    <li key={plane.registration} className="plane-item">
                                         <div>
                                             <strong>{plane.registration}</strong>
                                             {pType.icaoName && (
-                                                <span style={{ marginLeft: "10px", opacity: 0.85 }} onClick={() => navigate(`/planes/${plane.registration}`)}>
-                                                    {pType.icaoName}
+                                                <span
+                                                    className="plane-type"
+                                                    onClick={() => navigate(`/planes/${plane.registration}`)}
+                                                >
+                                {pType.icaoName}
                                                     {pType.manufacturer ? ` – ${pType.manufacturer}` : ""}
-                                                </span>
+                            </span>
                                             )}
                                         </div>
                                         <button
@@ -229,7 +219,7 @@ function Dashboard() {
                             })}
                         </ul>
                     )}
-                    </div>
+
 
 
             {/* Pop-up 1: Neues Flugzeug hinzufügen */}

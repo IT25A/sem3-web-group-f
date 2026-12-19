@@ -3,6 +3,9 @@ body {
     padding: 0;
     background-color: #16213E;
 }
+html{
+    font-family: "Arial";
+}
 .header {
     display: flex;
     flex-direction: row;
@@ -94,6 +97,19 @@ body {
 .text{
     color: white;
 }
+/* Container um die Liste herum */
+.plane-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 800px; /* Optional: begrenzt die Breite der Blasen */
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Abstand zwischen den einzelnen Blasen */
+}
+
+/* Jedes einzelne Flugzeug = eine eigene Blase */
 .plane-item {
     display: flex;
     justify-content: space-between;
@@ -101,16 +117,358 @@ body {
     padding: 12px 20px;
     background-color: #f4f6f8;
     border: 1px solid #e0e4e8;
-    border-radius: 50px;
+    border-radius: 50px; /* 50px = Pill/Blase, 12px = abgerundete Karte */
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.plane-list {
+
+/* Leichter Schwebe-Effekt beim Drüberfahren */
+.plane-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Textbereich links */
+.plane-type {
+    margin-left: 10px;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.plane-type:hover {
+    text-decoration: underline;
+}
+.guestbook-main{
+    display: flex;
+    justify-content: center;
+    width: 450px;
+    height: 300px;
+    background-color:whitesmoke;
+    border-radius: 25px;
+    box-sizing: border-box;
+    margin: 0;
+    padding-top: 25px;
+}
+.guestbook-mainbox{
+    width: 100%;
+    padding: 20px;
+}
+.input-field {
+    width: 100%;
+    box-sizing: border-box; /* Wichtig: Padding wird mit eingerechnet, nichts ragt rechts raus */
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Container der gesamten Liste */
+.guestbook-entries {
     list-style: none;
     padding: 0;
     margin: 0;
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px; /* Abstand zwischen den einzelnen Blasen */
+}
+
+/* Jedes einzelne Listenelement = eine eigene Blase */
+.guestbook-entry {
+    background-color: #f4f6f8;
+    border: 1px solid #e0e4e8;
+    border-radius: 16px; /* Bei mehrzeiligem Text wirkt 16px harmonischer als 50px */
+    padding: 14px 18px;
+    text-align: left;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.guestbook-entry:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Obere Zeile in der Blase (User, Flugnummer links | Datum, Button rechts) */
+.guestbook-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.85em;
+    opacity: 0.75;
+    gap: 10px;
+}
+
+.guestbook-entry-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Nachrichtentext */
+.guestbook-entry-content {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word; /* Verhindert, dass extrem lange Wörter die Blase sprengen */
+}
+.t-error,
+.t-success {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    animation: fadeInMsg 0.2s ease-out;
+}
+
+/* Fehlermeldung (Rot) */
+.t-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.t-error::before {
+    content: "⚠️";
+}
+
+/* Erfolgsmeldung (Grün) */
+.t-success {
+    background-color: #f0fdf4;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.t-success::before {
+    content: "✓";
+    font-weight: bold;
+}
+
+/* Sanftes Einblenden */
+@keyframes fadeInMsg {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Hauptbox für die User Settings */
+.settings-box {
+    max-width: 480px;
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 12px; /* Abstand zwischen den einzelnen Blasen */
+    gap: 20px;
+}
+
+/* Zurück-Button links oben */
+.settings-back-btn {
+    align-self: flex-start;
+}
+
+/* Formular-Bereich (Username ändern) */
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.settings-form h2 {
+    margin: 0 0 4px 0;
+    font-size: 1.15rem;
+}
+
+/* Eingabefeld (analog zu PlaneGuestbook) */
+.settings-box .input-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+.settings-box .input-field:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Danger Zone als leicht rot getönte Blase/Karte */
+.danger-zone {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 18px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.danger-zone h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #991b1b;
+}
+
+.danger-zone p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #7f1d1d;
+    opacity: 0.9;
+}
+
+/* Roter Lösch-Button */
+.button-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    align-self: flex-start;
+}
+
+.button-danger:hover:not(:disabled) {
+    background-color: #b91c1c;
+}
+
+/* Modal-Hintergrund */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+/* Modal-Box */
+.modal-box {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-box h2,
+.modal-box p {
+    margin: 0;
+}
+
+/* Buttons im Modal nebeneinander rechts */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+/* Gilt NUR für die UserSettings-Seite */
+.settings-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    box-sizing: border-box;
+    min-height: calc(100vh - 80px);
+    gap: 24px;
+}
+
+.settings-box {
+    max-width: 480px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+/* Gilt NUR für die WelcomePage */
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Zentriert die Box auch vertikal schön in der Mitte */
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    box-sizing: border-box;
+    min-height: calc(100vh - 80px);
+}
+
+.welcome-box {
+    max-width: 560px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 36px 28px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+}
+
+.welcome-title {
+    margin: 0;
+    font-size: 1.8rem;
+    line-height: 1.3;
+}
+
+/* Container für die beiden Buttons */
+.welcome-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Buttons gleichmäßig groß machen */
+.welcome-actions .button {
+    min-width: 120px;
+}
+
+/* Auf kleinen Bildschirmen Buttons untereinander */
+@media (max-width: 480px) {
+    .welcome-actions {
+        flex-direction: column;
+    }
+
+    .welcome-actions .button {
+        width: 100%;
+    }
 }
