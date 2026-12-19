@@ -1,3 +1,151 @@
 \chapter{\acrshort{API}-Dokumentation}\label{ch:api}
 
-\section{}
+
+\section{Verwendete Technologien}\label{sec:verwendete-technologien}
+
+Wir haben uns bei der Entwicklung der REST-API für die Verwendung von
+Node.js als Runtime entschieden, sowie für Express.js als Library,
+da es Standardtechnologien sind, mit denen wir im Unterricht und in
+früheren Projekten schon Erfahrung sammeln konnten.
+Für die Persistenz der Daten haben wir eine SQLite-Datenbank ausgewählt, da
+hier kein eigener Datenbankserver aufgesetzt werden muss und das
+Setup somit bewusst einfach gehalten wird.
+Zudem nutzen wir Express-Session, was uns die Möglichkeit gibt, den angemeldeten
+Nutzer auch beim Neuladen der Website zu persistieren und ihn für
+die Nutzung der Funktionen zu berechtigen.
+
+\section{Entscheidung gegen Kotlin}\label{sec:entscheidung-gegen-kotlin}
+
+Wir hatten zunächst geplant für die \acrshort{API}-Entwicklung die
+Programmiersprache Kotlin zu verwenden und Ktor für die Server- und
+Routingfunktion zu nutzen.
+In der Umsetzung stellte uns insbesondere das Datenbankframework Exposed jedoch vor zahlreiche
+Herausforderungen, die uns schlussendlich dazu veranlassten, eine
+alternative Implementation in JavaScript umzusetzen.
+
+\section{Aufbau}\label{sec:aufbau}
+
+Der Code für die Domänenverwaltung teilt sich in 5 Module (\texttt{Auth}, \texttt{User},
+\texttt{PlaneType}, \texttt{Plane} und \texttt{GuestbookEntry}) mit jeweils zwei Dateien.
+Die CRUD-Funktionalität und SQL-Logik wird jeweils in der
+\texttt{<name>.service.js}-Datei implementiert und gibt reine Daten zurück.
+Die \acrshort{API}-Endpunkte hingegen werden in der \texttt{<name>.router.js}-Datei
+definiert.
+Hier werden Parameter und Body ausgelesen und Nutzereingaben validiert und Ergebnisse über Statuscodes und
+Nachrichten zurückgegeben.
+Durch diesen modularen Aufbau werden die unterschiedlichen Logiken sauber voneinander getrennt und können
+auch separat angepasst und ergänzt werden.
+Die Routen werden zentral über die \texttt{app.js}-Datei eingebunden.
+Die Authentifizierung ist ein Sonderfall, da hier keine CRUD-Funktion benötigt wird, und somit nur
+eine Router-Datei vorliegt, die für das Anmelden, Abmelden und das
+Anzeigen des aktuellen Nutzers übernimmt.
+
+
+\subsection{Datenbank}\label{subsec:datenbank}
+
+Wie bereits eingangs erwähnt, haben wir uns für eine SQLite-Datenbank
+entschieden, welche beim Start automatisch initialisiert wird, sollte
+sie nicht vorhanden sein.
+Sie setzt sich bei uns aus vier Tabellen zusammen, welche den vier Modulen der Domänenverwaltung entspricht.
+Verlinkt sind Flugzeugtyp und Flugzeug über die \acrshort{ICAO}-Bezeichnung und
+Gästebuch ist über die UserId sowohl mit dem Nutzer als auch über
+die \acrshort{ICAO}-Bezeichnung mit dem Flugzeug.
+Gästebucheinträge werden beim Löschen eines Flugzeugs, oder eines Nutzers ebenfalls gelöscht,
+hingegen verhindert die Existenz eines Flugzeugs das Löschen des
+zugehörigen Flugzeugtyps.
+
+\section{\acrshort{API}-Design}
+
+Für das \acrshort{API}-Design haben wir uns am Level 2 des Richardson Maturity
+Models orientiert.
+Dieses wird genutzt, um zu bewerten, wie strikt die Konventionen von REST-APIs eingehalten werden und wird in vier
+Level eingeteilt.\footnote{\cite{martinfowlerRichardsonMaturity}}
+
+\begin{itemize}
+    \item Level 0: Hier gibt es nur einen Endpunkt, der alle Anfragen entgegennimmt.
+	Die gewünschte Operation wird im Body des Requests definiert.
+
+    \item Level 1: Jede Ressource hat einen eigenen Endpunkt, dieser nimmt aber nach wie vor jede Anfrage entgegen.
+
+    \item Level 2: Hier werden zusätzlich \acrshort{HTTP}-Methoden eingeführt (POST,
+    GET, PUT, DELETE), welche die gewünschte Operation definieren und
+    Statuscodes genutzt, um Rückmeldung über das Operationsergebnis zu
+    senden.
+
+    \item Level 3: Hier werden in der Antwort Links mitgeschickt, über die der Nutzer weiterführende Aktionen durchführen kann.
+\end{itemize}
+
+Wir erfüllen alle Anforderungen, die an das Level 2 gestellt werden, da
+wir für jede Ressource einen eigenen Endpunkt haben und die Anfragen
+über die oben erwähnten \acrshort{HTTP}-Methoden durchgeführt werden.
+Der Aufruf von \texttt{POST /api/guestbookEntries} erstellt beispielsweise einen
+neuen Eintrag, \texttt{GET /api/guestbookEntries/:id} ruft einen bestimmten,
+über seine ID definierte Eintrag auf.
+Erfolgreiche POST-Anfragen senden den Code \texttt{201 (Created)} zurück, wohingegen GET, PUT und DELETE
+den Code \texttt{200 (OK)} senden.
+Fehler bei Nutzerangaben, wie fehlende Werte (400), das Anlegen von bereits existierenden Entitäten (409)
+oder unbestimmte Systemfehler (500) geben ebenfalls hilfreiche
+Antworten über die Statuscodes und zugehörige Fehlermeldungen.
+
+
+Wir haben uns entschlossen, nicht noch das Level 3 des Models umzusetzen,
+da der begrenzte Umfang unserer Webapp den zusätzlichen Aufwand
+nicht rechtfertigt.
+
+\begin{table}
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{@{}l l X@{}}
+        \toprule
+		\textbf{Methode} & \textbf{Pfad}                          & \textbf{Bedeutung}                \\
+		\midrule
+		% Nutzer
+		POST             & \texttt{/api/users}                    & Nutzer anlegen                    \\
+		DELETE           & \texttt{/api/users}                    & Nutzer löschen                    \\
+		\addlinespace
+		% Authentifizierung
+		POST             & \texttt{/auth/login}                   & Nutzer anmelden                   \\
+		POST             & \texttt{/auth/logout}                  & Nutzer abmelden                   \\
+		GET              & \texttt{/auth/session}                 & Angemeldeten Nutzer anzeigen      \\
+		\addlinespace
+		% Flugzeugtypen
+		POST             & \texttt{/api/planeType}                & Flugzeugtyp anlegen               \\
+		GET              & \texttt{/api/planeType}                & Alle Flugzeugtypen anzeigen       \\
+		GET              & \texttt{/api/planeType/:icaoName}      & Einen Flugzeugtyp anzeigen        \\
+		DELETE           & \texttt{/api/planeType/:icaoName}      & Flugzeugtyp löschen               \\
+		\addlinespace
+		% Flugzeuge
+		POST             & \texttt{/api/planes}                   & Flugzeug anlegen                  \\
+		GET              & \texttt{/api/planes}                   & Alle Flugzeuge anzeigen           \\
+		GET              & \texttt{/api/planes/:registration}     & Ein Flugzeug anzeigen             \\
+		DELETE           & \texttt{/api/planes/:registration}     & Flugzeug löschen                  \\
+		\addlinespace
+		% Gästebuch
+		POST             & \texttt{/api/guestbookEntries}         & Eintrag anlegen                   \\
+		GET              & \texttt{/api/guestbookEntries}         & Alle Einträge anzeigen            \\
+		GET              & \texttt{/api/guestbookEntries/:id}     & Einen Eintrag anzeigen            \\
+		GET              & \texttt{/api/guestbookEntries/user/:id} & Einträge eines Nutzers anzeigen  \\
+		DELETE           & \texttt{/api/guestbookEntries/:id}     & Eintrag löschen                   \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Übersicht über die API-Endpunkte nach Methode und Pfad}
+	\label{tab:api-endpoints}
+\end{table}
+
+Eine Entscheidung ist an dieser Stelle erwähnenswert, da bei
+verschiedenen \acrshort{API}-Aufrufen von der Anwendung Werte gesetzt werden,
+die der Nutzer nicht selbst bestimmen soll.
+Die Nutzer-ID wird aus der Session bestimmt, womit verhindert wird, dass fremde Nutzer
+gelöscht werden können und auch das Datum bei Gästebucheinträgen
+wird der Einfachheit halber durch das System ergänzt.
+
+
+\section{Fazit}\label{sec:fazit-api}
+
+Die Entscheidung zum Wechsel zu JavaScript hat sich im Nachhinein bezahlt gemacht.
+Der größte Vorteil lag im bereits vorhandenen Wissen über die Webprogrammierung in Node.js, welches wir in einem vergangenen
+Projekt sammeln konnten, zudem gibt es zahlreiche Tutorials und Guides, die bei der Implementierung behilflich sind.
+Wir konnten somit eine übersichtliche Codebasis schaffen, die nicht nur bei der Entwicklung und der Einbindung ins Frontend hilfreich war, sondern
+auch von uns erweitert werden kann, sollten wir das wollen.
+Beispielsweise könnte man den sozialen Faktor noch aufbauen und Nutzern die Möglichkeit geben, sich untereinander zu vernetzen, oder
+eine externe \acrshort{API} einbinden, um Flugzeugtypen und Flugzeug nicht manuell erstellen zu müssen.
