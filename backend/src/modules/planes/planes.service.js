@@ -5,7 +5,7 @@ class InvalidTypeError extends Error {}
 
 const SELECT_PLANE = `
   SELECT p.registration, t.icaoName, t.manufacturer
-  FROM Planes p JOIN PlaneTypes t ON t.icaoName = p.type`;
+  FROM Planes p JOIN PlaneType t ON t.icaoName = p.type`;
 
 
 /**

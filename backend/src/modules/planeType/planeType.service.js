@@ -12,7 +12,7 @@ class InUseError extends Error {}
  */
 async function createPlaneType({ icaoName, manufacturer }) {
 	try {
-		await run("INSERT INTO PlaneTypes (icaoName, manufacturer) VALUES (?, ?)",
+		await run("INSERT INTO PlaneType (icaoName, manufacturer) VALUES (?, ?)",
 				[icaoName, manufacturer]);
 		return { icaoName, manufacturer };
 	} catch (err) {
@@ -29,7 +29,7 @@ async function createPlaneType({ icaoName, manufacturer }) {
  * @returns a single planeType
  */
 async function findByIcaoName(icaoName) {
-	return (await get("SELECT icaoName, manufacturer FROM PlaneTypes WHERE icaoName = ?", [icaoName])) ?? null;
+	return (await get("SELECT icaoName, manufacturer FROM PlaneType WHERE icaoName = ?", [icaoName])) ?? null;
 }
 
 /**
@@ -37,7 +37,7 @@ async function findByIcaoName(icaoName) {
  * @returns promise with list of planTypes
  */
 async function findAll() {
-	return all("SELECT icaoName, manufacturer FROM PlaneTypes ORDER BY icaoName");
+	return all("SELECT icaoName, manufacturer FROM PlaneType ORDER BY icaoName");
 }
 
 /**
@@ -47,7 +47,7 @@ async function findAll() {
  */
 async function deletePlaneType(icaoName) {
 	try {
-		const { changes } = await run("DELETE FROM PlaneTypes WHERE icaoName = ?", [icaoName]);
+		const { changes } = await run("DELETE FROM PlaneType WHERE icaoName = ?", [icaoName]);
 		return { icaoName, changes };
 	} catch (err) {
 		if (err.message.includes("FOREIGN KEY constraint failed")) {

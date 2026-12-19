@@ -9,7 +9,7 @@ router.post("/",  async (req, res) => {
 		return res.status(401).json({ error: "User not logged in" });
 	}
 
-	const { icaoName, manufacturer } = req.body;
+	const { icaoName, manufacturer } = req.body ?? {};
 	const code = typeof icaoName === "string" ? icaoName.trim().toUpperCase() : "";
 	const maker = typeof manufacturer === "string" ? manufacturer.trim() : "";
 

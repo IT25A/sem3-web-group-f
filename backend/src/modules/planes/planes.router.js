@@ -8,7 +8,7 @@ router.post("/", async (req, res) => {
 		return res.status(401).json({ error: "User not logged in" });
 	}
 
-	const { registration, type } = req.body;
+	const { registration, type } = req.body ?? {};
 	const reg = typeof registration === "string" ? registration.trim().toUpperCase() : "";
 	const typeCode = typeof type === "string" ? type.trim().toUpperCase() : "";
 

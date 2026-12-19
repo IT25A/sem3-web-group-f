@@ -15,9 +15,9 @@ class InvalidCredentialsError extends Error {}
 async function createUser({ username, email, password }) {
 	const hashedPassword = bcrypt.hashSync(password, 10);
 	try {
-		const {lastID} = await run("INSERT INTO Users (username, email, password, budget) VALUES (?, ?, ?, 0)",
+		const {lastID} = await run("INSERT INTO Users (username, email, password) VALUES (?, ?, ?)",
 				[username, email, hashedPassword]);
-		return { id: lastID, username: username, email: email, budget: 0 };
+		return { id: lastID, username, email };
 	} catch (err) {
 		if (err.message.includes("UNIQUE constraint failed")) {
 			throw new ConflictError("Username or email already taken");
@@ -32,7 +32,7 @@ async function createUser({ username, email, password }) {
  * @returns promise with a single user
  */
 async function findById(id) {
-	return get("SELECT ID, USERNAME, EMAIL, BUDGET FROM Users WHERE ID = ?",[id])
+	return get("SELECT id, username, email FROM Users WHERE id = ?", [id]);
 }
 
 /**
@@ -42,11 +42,11 @@ async function findById(id) {
  * @returns promise with data of logged in user
  */
 async function verifyCredentials(username, password) {
-	const user = await get("SELECT id, username, email, password, budget FROM Users WHERE USERNAME = ?", [username])
+	const user = await get("SELECT id, username, email, password FROM Users WHERE USERNAME = ?", [username])
 	if (!user || !bcrypt.compareSync(password, user.password)) {
 		throw new InvalidCredentialsError("Username or password invalid");
 	}
-	return {id: user.id, username: user.username, email: user.email, budget: user.budget};
+	return { id: user.id, username: user.username, email: user.email };
 }
 
 /**
