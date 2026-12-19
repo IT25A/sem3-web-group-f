@@ -36,6 +36,13 @@ body {
     gap: 3px;
 
 }
+.register-box{
+    display: flex;
+    flex-direction: column;
+    max-width: 200px;
+    place-items: center;
+    gap: 3px;
+}
 .box-headline{
     color: white;
     font-size: 27px;

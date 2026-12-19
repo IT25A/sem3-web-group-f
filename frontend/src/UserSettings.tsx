@@ -1,7 +1,7 @@
 import './App.css'
 import Header from "./Header.tsx";
 
-function SocialMenu(){
+function UserSettings(){
     return (
         <>
             <Header />
@@ -13,4 +13,4 @@ function SocialMenu(){
         </>
     )
 }
-export default SocialMenu
+export default UserSettings

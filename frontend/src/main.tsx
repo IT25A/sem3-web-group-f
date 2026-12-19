@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import WelcomePage from "./WelcomePage.tsx";
 import Dashboard from "./Dahsboard.tsx";
-import SocialMenu from "./SocialMenu.tsx";
+import  UserSetting from "./UserSettings.tsx";
+import LoginPage from "./LoginPage.tsx";
+import Registration from "./Register.tsx";
 
 const router = createBrowserRouter([
     {
@@ -18,9 +20,17 @@ const router = createBrowserRouter([
         element: <Dashboard />
     },
     {
-        path: '/SocialMenu',
-        element: <SocialMenu />
+        path: '/UserSetting',
+        element: <UserSetting />
     },
+    {
+        path: '/Login',
+        element: <LoginPage />
+    },
+    {
+        path: "/Register",
+        element: <Registration />
+    }
 
 ])
 
