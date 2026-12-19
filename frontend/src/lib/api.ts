@@ -10,9 +10,8 @@ export interface User {
 	email: string;
 }
 
-export interface Plane {
+export interface Plane extends PlaneType {
 	registration: string;
-	type: string;
 }
 
 export interface PlaneType {
@@ -29,7 +28,7 @@ export interface GuestbookEntry {
 	flightNumber?: string;
 }
 
-type PlaneBookResponseObject = User | Plane | PlaneType | GuestbookEntry | GuestbookEntry[];
+type PlaneBookResponseObject = User | Plane | PlaneType | GuestbookEntry;
 
 export class ApiError extends Error {
 	constructor(
@@ -55,7 +54,7 @@ export class ApiError extends Error {
  * @returns A promise that resolves to the specified type T.
  * @throws ApiError if the response status is not OK (200-299).
  */
-export function api<T extends PlaneBookResponseObject>(
+export function api<T extends PlaneBookResponseObject | PlaneBookResponseObject[]>(
 	endpoint: string,
 	options?: RequestInit,
 	fetchMethod: typeof fetch = fetch
