@@ -15,7 +15,7 @@ function Registration() {
     const navigate = useNavigate();
 
     const handleChange = (field: keyof typeof form, e: React.ChangeEvent<HTMLInputElement>) =>
-        setForm((prev) => ({ ...prev, [field]: e.currentTarget.value }));
+        setForm((prev) => ({ ...prev, [field]: e.target.value }));
 
     const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
