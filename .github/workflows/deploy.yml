@@ -5,8 +5,6 @@ name: Deploy
 on:
   push:
     branches: [main]
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 
 # One run per pull request (or main) at a time; a new push cancels the old preview run.
