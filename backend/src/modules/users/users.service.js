@@ -69,7 +69,7 @@ async function deleteUser( id ) {
 async function updateName(name, id) {
 	try {
 		const { changes } = await run("UPDATE Users SET username = ? WHERE id = ?", [name, id]);
-		return { id, changes };
+		return { id, changes, name };
 	} catch (err) {
 		if (err.message.includes("UNIQUE constraint failed")) {
 			throw new ConflictError("Username already taken");

@@ -44,24 +44,6 @@ router.get("/", async (req, res) => {
 	}
 });
 
-router.get("/:icaoName", async (req, res) => {
-	if (!req.session.userId) {
-		return res.status(401).json({ error: "User not logged in" });
-	}
-
-	try {
-		const type = await service.findByIcaoName(req.params.icaoName.toUpperCase());
-		if (!type) {
-			return res.status(404).json({ error: "Plane type not found" });
-		}
-		res.status(200).json(type);
-	}
-	catch (err) {
-		console.error("Get plane type error:", err);
-		res.status(500).json({ error: "Failed to get plane type" });
-	}
-});
-
 router.delete("/:icaoName", async (req, res) => {
 	if (!req.session.userId) {
 		return res.status(401).json({ error: "User not logged in" });

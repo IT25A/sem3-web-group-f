@@ -46,24 +46,6 @@ router.get("/", async (req, res) => {
 	}
 });
 
-router.get("/:registration", async (req, res) => {
-	if (!req.session.userId) {
-		return res.status(401).json({ error: "User not logged in" });
-	}
-
-	try {
-		const plane = await service.findByRegistration(req.params.registration.toUpperCase());
-		if (!plane) {
-			return res.status(404).json({ error: "Plane not found" });
-		}
-		res.json(plane);
-	}
-	catch (err) {
-		console.error("Get plane error:", err);
-		res.status(500).json({ error: "Failed to get plane" });
-	}
-});
-
 router.delete("/:registration",  async (req, res) => {
 	if (!req.session.userId) {
 		return res.status(401).json({ error: "User not logged in" });

@@ -12,10 +12,10 @@ async function createEntry({ content, userId, flightNumber, planeRegistration })
 	const date = new Date().toISOString().slice(0, 10);
 	try {
 		const { lastID } = await run(
-			"INSERT INTO GuestbookEntries (content, userId, date, flightNumber, planeRegistration) VALUES (?, ?, ?, ?, ?)",
-			[content, userId, date, flightNumber, planeRegistration]
+				"INSERT INTO GuestbookEntries (content, userId, date, flightNumber, planeRegistration) VALUES (?, ?, ?, ?, ?)",
+				[content, userId, date, flightNumber, planeRegistration]
 		);
-		return { id: lastID, content, userId, date, flightNumber, planeRegistration };
+		return await findById(lastID);
 	} catch (err) {
 		if (err.message.includes("FOREIGN KEY constraint failed")) {
 			throw new InvalidReferenceError("User or plane does not exist");
@@ -25,17 +25,30 @@ async function createEntry({ content, userId, flightNumber, planeRegistration })
 }
 
 /**
+ * Returns a specific entry identified by id
+ * @param id
+ * @returns promise of the specific entry
+ */
+async function findById(id) {
+	return await get(
+			`SELECT g.id, g.content, g.userId, u.username, g.date, g.flightNumber, g.planeRegistration
+    FROM GuestbookEntries g JOIN Users u ON u.id = g.userId
+    WHERE g.id = ?`, [id]);
+}
+
+/**
  * Returns all guestbook entries, optionally filtered by plane registration.
  * @param planeRegistration
  * @returns Promise of a list of entries
  */
 async function findAll(planeRegistration) {
-	const where = planeRegistration ? " WHERE planeRegistration = ?" : "";
+	const where = planeRegistration ? " WHERE g.planeRegistration = ?" : "";
 	const params = planeRegistration ? [planeRegistration] : [];
 	return all(
-		`SELECT id, content, userId, date, flightNumber, planeRegistration
-		 FROM GuestbookEntries${where} ORDER BY date DESC, id DESC`,
-		params
+			`SELECT g.id, g.content, g.userId, u.username, g.date, g.flightNumber, g.planeRegistration
+			 FROM GuestbookEntries g JOIN Users u ON u.id = g.userId${where}
+			 ORDER BY g.date DESC, g.id DESC`,
+			params
 	);
 }
 
@@ -51,4 +64,4 @@ async function deleteEntry({ id, userId }) {
 	return { id, changes };
 }
 
-module.exports = { createEntry, findAll, deleteEntry, InvalidReferenceError };
+module.exports = { createEntry, findById, findAll, deleteEntry, InvalidReferenceError };
