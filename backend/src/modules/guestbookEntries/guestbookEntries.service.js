@@ -25,58 +25,18 @@ async function createEntry({ content, userId, flightNumber, planeRegistration })
 }
 
 /**
- * Returns a specific entry identified by id
- * @param id
- * @returns promise of the specific entry
- */
-async function findById(id) {
-	return await get(
-			"SELECT id, content, userId, date, flightNumber, planeRegistration FROM GuestbookEntries WHERE id = ?", [id]);
-}
-
-/**
  * Returns all guestbook entries, optionally filtered by plane registration.
  * @param planeRegistration
  * @returns Promise of a list of entries
  */
 async function findAll(planeRegistration) {
-	const where = planeRegistration ? " WHERE g.planeRegistration = ?" : "";
+	const where = planeRegistration ? " WHERE planeRegistration = ?" : "";
 	const params = planeRegistration ? [planeRegistration] : [];
 	return all(
-			`SELECT g.id, g.content, g.userId, u.username, g.date, g.flightNumber, g.planeRegistration
-			 FROM GuestbookEntries g JOIN Users u ON u.id = g.userId${where}
-			 ORDER BY g.date DESC, g.id DESC`,
-			params
+		`SELECT id, content, userId, date, flightNumber, planeRegistration
+		 FROM GuestbookEntries${where} ORDER BY date DESC, id DESC`,
+		params
 	);
-}
-
-/**
- * Returns all entries of a specific user
- * @param userId
- * @returns promise of list of user entries
- */
-async function findByUser(userId) {
-	return all(
-		"SELECT id, content, userId, date, flightNumber, planeRegistration FROM GuestbookEntries WHERE userId = ? ORDER BY date DESC, id DESC",
-		[userId]
-	);
-}
-
-
-/**
- * Updates a GuestbookEntry
- * @param param0
- * @param param0.id
- * @param param0.userId
- * @param param0.content
- * @param param0.flightNumber
- * @returns promise of the changes and the ID of the changed entry
- */
-async function updateEntry({ id, userId, content, flightNumber }) {
-	const { changes } = await run(
-			"UPDATE GuestbookEntries SET content = ?, flightNumber = ? WHERE id = ? AND userId = ?",
-			[content, flightNumber, id, userId]);
-	return { id, changes };
 }
 
 /**
@@ -91,4 +51,4 @@ async function deleteEntry({ id, userId }) {
 	return { id, changes };
 }
 
-module.exports = { createEntry, findById, findAll, findByUser, updateEntry, deleteEntry, InvalidReferenceError };
+module.exports = { createEntry, findAll, deleteEntry, InvalidReferenceError };
