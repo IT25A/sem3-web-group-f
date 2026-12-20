@@ -27,7 +27,7 @@
 ### 1. Install dependencies
 
 ```bash
-npm install
+npm run install:all
 ```
 
 ### 2. Configure environment
