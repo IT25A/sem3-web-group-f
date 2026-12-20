@@ -103,6 +103,7 @@ nicht rechtfertigt.
         \midrule
         % Nutzer
         POST               & \texttt{/api/users}                & Nutzer anlegen                         \\
+        PUT                & \texttt{/api/users}                & Nutzer (Nutzernamen) ändern            \\
         DELETE             & \texttt{/api/users}                & Nutzer löschen                         \\
         \addlinespace
         % Authentifizierung
@@ -113,13 +114,11 @@ nicht rechtfertigt.
         % Flugzeugtypen
         POST               & \texttt{/api/planeType}            & Flugzeugtyp anlegen                    \\
         GET                & \texttt{/api/planeType}            & Alle Flugzeugtypen anzeigen            \\
-        GET                & \texttt{/api/planeType/:icaoName}  & Einen Flugzeugtyp anzeigen             \\
         DELETE             & \texttt{/api/planeType/:icaoName}  & Flugzeugtyp löschen                    \\
         \addlinespace
         % Flugzeuge
         POST               & \texttt{/api/planes}               & Flugzeug anlegen                       \\
         GET                & \texttt{/api/planes}               & Alle Flugzeuge anzeigen                \\
-        GET                & \texttt{/api/planes/:registration} & Ein Flugzeug anzeigen                  \\
         DELETE             & \texttt{/api/planes/:registration} & Flugzeug löschen                       \\
         \addlinespace
         % Gästebuch
