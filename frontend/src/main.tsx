@@ -27,7 +27,7 @@ const requireAuthentication = async () => {
 const router = createBrowserRouter([
     {
         path: '/',
-        element: <WelcomePage />, // oder: loader: () => redirect('/Welcome')
+        element: <WelcomePage />,
     },
     {
         path: '/Welcome',
@@ -41,7 +41,7 @@ const router = createBrowserRouter([
         path: '/Register',
         element: <Registration />,
     },
-    // Geschützte Routen (nur mit gültiger Session erreichbar)
+
     {
         path: '/Dashboard',
         loader: requireAuthentication,

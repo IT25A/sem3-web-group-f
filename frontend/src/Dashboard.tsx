@@ -1,11 +1,15 @@
 import './App.css';
 import Header from "./Header.tsx";
 import { useEffect, useState } from "react";
-import {useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import * as React from "react";
-import type {Plane, PlaneType} from "./domain/objects.ts";
-import type {MessageState} from "./domain/states.ts";
+import type { Plane, PlaneType } from "./domain/objects.ts";
+import type { MessageState } from "./domain/states.ts";
 
+/**
+ *  Dashboard ist das Dashboard da, für das Verwalten und Anzeigen von Flugzeugen
+ * @constructor
+ */
 function Dashboard() {
     const [planes, setPlanes] = useState<Plane[]>([]);
     const [planeTypes, setPlaneTypes] = useState<PlaneType[]>([]);
@@ -15,10 +19,11 @@ function Dashboard() {
 
     const [openPlaneModal, setOpenPlaneModal] = useState(false);
     const [openTypeModal, setOpenTypeModal] = useState(false);
+    const [openManageTypesModal, setOpenManageTypesModal] = useState(false);
+    const [openManagePlanesModal, setOpenManagePlanesModal] = useState(false);
 
-    // POST /api/planes -> { registration, type }
+
     const [planeForm, setPlaneForm] = useState({ registration: "", type: "" });
-    // POST /api/plane-types -> { icaoName, manufacturer }
     const [typeForm, setTypeForm] = useState({ icaoName: "", manufacturer: "" });
     const [saving, setSaving] = useState(false);
 
@@ -47,7 +52,7 @@ function Dashboard() {
             .finally(() => setLoading(false));
     }, []);
 
-    // 1. Neuen Plane Type hinzufügen -> POST /api/plane-types
+
     const handleAddPlaneType = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setSaving(true);
@@ -86,7 +91,7 @@ function Dashboard() {
         }
     };
 
-    // 2. Neues Flugzeug hinzufügen -> POST /api/planes
+
     const handleAddPlane = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setSaving(true);
@@ -122,10 +127,11 @@ function Dashboard() {
         }
     };
 
-    // 3. Flugzeug löschen -> DELETE /api/planes/:id
+
     const handleDeletePlane = async (registration: string) => {
+        setMessage(null);
         try {
-            const res = await fetch(`/api/planes/${registration}`, {
+            const res = await fetch(`/api/planes/${encodeURIComponent(registration)}`, {
                 method: "DELETE",
                 credentials: "include",
             });
@@ -134,15 +140,34 @@ function Dashboard() {
                 setMessage({ type: "error", text: data.error || "Error deleting plane." });
                 return;
             }
-            setPlanes((prev) => prev.filter((p) => (p.registration) !== registration));
+            setPlanes((prev) => prev.filter((p) => p.registration !== registration));
             setMessage({ type: "success", text: `"${registration}" deleted.` });
         } catch {
             setMessage({ type: "error", text: "Network error." });
         }
     };
 
+
+    const handleDeletePlaneType = async (icaoName: string) => {
+        setMessage(null);
+        try {
+            const res = await fetch(`/api/planeType/${encodeURIComponent(icaoName)}`, {
+                method: "DELETE",
+                credentials: "include",
+            });
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                setMessage({ type: "error", text: data.error || "Error deleting plane type." });
+                return;
+            }
+            setPlaneTypes((prev) => prev.filter((pt) => pt.icaoName !== icaoName));
+            setMessage({ type: "success", text: `Plane type "${icaoName}" deleted.` });
+        } catch {
+            setMessage({ type: "error", text: "Network error." });
+        }
+    };
+
     const getPlaneType = (plane: Plane) => {
-        console.log(plane, planeTypes)
         return planeTypes.find((pt) => pt.icaoName == plane.type) || { icaoName: plane.type, manufacturer: "" };
     };
 
@@ -151,11 +176,10 @@ function Dashboard() {
             <Header />
 
             <div className="container-Dash">
-
                 <div className="box-Dash">
-                    <h1>Plane list</h1>
+                    <h1>Plane List</h1>
 
-                    <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
+                    <div style={{ display: "flex", gap: "10px", marginBottom: "16px", flexWrap: "wrap" }}>
                         <button
                             className="button"
                             type="button"
@@ -176,53 +200,65 @@ function Dashboard() {
                         >
                             Add Plane Type
                         </button>
+                        <button
+                            className="button"
+                            type="button"
+                            onClick={() => {
+                                setMessage(null);
+                                setOpenManagePlanesModal(true);
+                            }}
+                        >
+                            Manage Planes
+                        </button>
+                        <button
+                            className="button"
+                            type="button"
+                            onClick={() => {
+                                setMessage(null);
+                                setOpenManageTypesModal(true);
+                            }}
+                        >
+                            Manage Plane Types
+                        </button>
                     </div>
-
                 </div>
             </div>
 
-                    {message && (
-                        <p className={message.type === "error" ? "t-error" : "t-success"}>
-                            {message.text}
-                        </p>
-                    )}
+            {message && (
+                <p className={message.type === "error" ? "t-error" : "t-success"}>
+                    {message.text}
+                </p>
+            )}
 
-                    {loading && <p>Loading planes...</p>}
+            {loading && <p>Loading planes...</p>}
 
-                    {!loading && planes.length > 0 && (
-                        <ul className="plane-list">
-                            {planes.map((plane) => {
-                                const pType = getPlaneType(plane);
-                                return (
-                                    <li key={plane.registration} className="plane-item">
-                                        <div>
-                                            <strong>{plane.registration}</strong>
-                                            {pType.icaoName && (
-                                                <span
-                                                    className="plane-type"
-                                                    onClick={() => navigate(`/planes/${plane.registration}`)}
-                                                >
-                                {pType.icaoName}
-                                                    {pType.manufacturer ? ` – ${pType.manufacturer}` : ""}
-                            </span>
-                                            )}
-                                        </div>
-                                        <button
-                                            className="button"
-                                            type="button"
-                                            onClick={() => handleDeletePlane(plane.registration)}
-                                        >
-                                            Delete
-                                        </button>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    )}
+            {!loading && planes.length > 0 && (
+                <ul className="plane-list">
+                    {planes.map((plane) => {
+                        const pType = getPlaneType(plane);
+                        return (
+                            <li
+                                key={plane.registration}
+                                className="plane-item"
+                                onClick={() => navigate(`/planes/${plane.registration}`)}
+                                style={{ cursor: "pointer" }}
+                            >
+                                <div>
+                                    <strong>{plane.registration}</strong>
+                                    {pType.icaoName && (
+                                        <span className="plane-type">
+                                            {pType.icaoName}
+                                            {pType.manufacturer ? ` – ${pType.manufacturer}` : ""}
+                                        </span>
+                                    )}
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ul>
+            )}
 
 
-
-            {/* Pop-up 1: Neues Flugzeug hinzufügen */}
             {openPlaneModal && (
                 <div
                     onClick={() => setOpenPlaneModal(false)}
@@ -297,7 +333,6 @@ function Dashboard() {
                 </div>
             )}
 
-            {/* Pop-up 2: Neuen Plane Type (ICAO + Manufacturer) hinzufügen */}
             {openTypeModal && (
                 <div
                     onClick={() => setOpenTypeModal(false)}
@@ -355,6 +390,169 @@ function Dashboard() {
                                 Cancel
                             </button>
                         </form>
+                    </div>
+                </div>
+            )}
+
+            {openManageTypesModal && (
+                <div
+                    onClick={() => setOpenManageTypesModal(false)}
+                    style={{
+                        position: "fixed",
+                        inset: 0,
+                        backgroundColor: "rgba(0, 0, 0, 0.5)",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        zIndex: 1000,
+                    }}
+                >
+                    <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="box"
+                        style={{
+                            backgroundColor: "#fff",
+                            padding: "24px",
+                            borderRadius: "10px",
+                            minWidth: "320px",
+                            maxHeight: "80vh",
+                            overflowY: "auto",
+                        }}
+                    >
+                        <h2>Manage Plane Types</h2>
+                        {message && (
+                            <p
+                                className={message.type === "error" ? "t-error" : "t-success"}
+                                style={{ marginBottom: "8px" }}
+                            >
+                                {message.text}
+                            </p>
+                        )}
+
+                        {planeTypes.length === 0 ? (
+                            <p style={{ fontSize: "0.9em", opacity: 0.7 }}>No plane types available.</p>
+                        ) : (
+                            <ul className="plane-list" style={{ marginBottom: "16px" }}>
+                                {planeTypes.map((pt) => (
+                                    <li
+                                        key= {pt.icaoName}
+                                        className="plane-item"
+                                        style={{
+                                            display: "flex",
+                                            justifyContent: "space-between",
+                                            alignItems: "center",
+                                            gap: "12px",
+                                        }}
+                                    >
+                                        <span>F
+                                            <strong>{pt.icaoName}</strong>
+                                            {pt.manufacturer ? ` – ${pt.manufacturer}` : ""}
+                                        </span>
+                                        <button
+                                            className="button"
+                                            type="button"
+                                            onClick={() => handleDeletePlaneType(pt.icaoName)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+
+                        <button
+                            className="button"
+                            type="button"
+                            onClick={() => setOpenManageTypesModal(false)}
+                        >
+                            Close
+                        </button>
+                    </div>
+                </div>
+            )}
+
+            {openManagePlanesModal && (
+                <div
+                    onClick={() => setOpenManagePlanesModal(false)}
+                    style={{
+                        position: "fixed",
+                        inset: 0,
+                        backgroundColor: "rgba(0, 0, 0, 0.5)",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        zIndex: 1000,
+                    }}
+                >
+                    <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="box"
+                        style={{
+                            backgroundColor: "#fff",
+                            padding: "24px",
+                            borderRadius: "10px",
+                            minWidth: "320px",
+                            maxHeight: "80vh",
+                            overflowY: "auto",
+                        }}
+                    >
+                        <h2>Manage Planes</h2>
+                        {message && (
+                            <p
+                                className={message.type === "error" ? "t-error" : "t-success"}
+                                style={{ marginBottom: "8px" }}
+                            >
+                                {message.text}
+                            </p>
+                        )}
+
+                        {planes.length === 0 ? (
+                            <p style={{ fontSize: "0.9em", opacity: 0.7 }}>No planes available.</p>
+                        ) : (
+                            <ul className="plane-list" style={{ marginBottom: "16px" }}>
+                                {planes.map((plane) => {
+                                    const pType = getPlaneType(plane);
+                                    return (
+                                        <li
+                                            key={plane.registration}
+                                            className="plane-item"
+                                            style={{
+                                                display: "flex",
+                                                justifyContent: "space-between",
+                                                alignItems: "center",
+                                                gap: "12px",
+                                            }}
+                                        >
+                                            <span>
+                                                <strong>{plane.registration}</strong>
+                                                {pType.icaoName && (
+                                                    <>
+                                                        {" "}
+                                                        ({pType.icaoName}
+                                                        {pType.manufacturer ? ` – ${pType.manufacturer}` : ""})
+                                                    </>
+                                                )}
+                                            </span>
+                                            <button
+                                                className="button"
+                                                type="button"
+                                                onClick={() => handleDeletePlane(plane.registration)}
+                                            >
+                                                Delete
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        )}
+
+                        <button
+                            className="button"
+                            type="button"
+                            onClick={() => setOpenManagePlanesModal(false)}
+                        >
+                            Close
+                        </button>
                     </div>
                 </div>
             )}

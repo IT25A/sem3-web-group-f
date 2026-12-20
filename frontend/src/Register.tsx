@@ -4,6 +4,11 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type {MessageState} from "./domain/states.ts";
 
+/**
+ * Ist für das registrienen auf der Website da
+ * @constructor
+ */
+
 function Registration() {
     const [form, setForm] = useState({
         username: "",
@@ -21,14 +26,13 @@ function Registration() {
         e.preventDefault();
         setMessage(null);
 
-        // Prüfen, ob beide Passwörter übereinstimmen
         if (form.password !== form.repeatPassword) {
             setMessage({ type: "error", text: "Passwords do not match" });
             return;
         }
 
         try {
-            // repeatPassword nicht mit an das Backend senden
+
             const { username, email, password } = form;
             const res = await fetch("/api/users", {
                 method: "POST",

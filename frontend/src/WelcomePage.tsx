@@ -2,6 +2,10 @@ import './App.css';
 import Header from "./Header.tsx";
 import { useNavigate } from "react-router-dom";
 
+/**
+ * Ist die Begrüßung für die Besucher der Website
+ * @constructor
+ */
 function WelcomePage() {
     const navigate = useNavigate();
 

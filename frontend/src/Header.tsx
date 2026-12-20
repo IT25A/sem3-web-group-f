@@ -2,6 +2,10 @@ import './App.css';
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 
+/**
+ * ist dafür da den Header auf den Seiten darzustellen
+ * @constructor
+ */
 function Header() {
     const [username, setUsername] = useState("");
     const navigate = useNavigate();
@@ -34,7 +38,7 @@ function Header() {
             <div className="header-center">
                 {username && (
                     <span className="headline-name">
-                        Eingeloggt als: {username}
+                        Logged in as: {username}
                     </span>
                 )}
             </div>

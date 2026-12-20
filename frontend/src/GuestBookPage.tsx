@@ -4,9 +4,13 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import type {MessageState} from "./domain/states.ts";
 import type {GuestbookEntry} from "./domain/objects.ts";
+import * as React from "react";
 
+/**
+ * Ist dafür da, dass man ein Gästebucheintrag für ein Flugzeug erstellen kann
+ * @constructor
+ */
 function PlaneGuestbook() {
-    // Liest z. B. "D-AIXA" aus der Route "/planes/:registration"
     const { registration } = useParams();
     const navigate = useNavigate();
     const planeRegistration = (registration ?? "").trim().toUpperCase();
@@ -19,7 +23,7 @@ function PlaneGuestbook() {
     const [saving, setSaving] = useState(false);
     const [deletingId, setDeletingId] = useState<number | null>(null);
 
-    // 1. Gästebucheinträge für dieses Flugzeug laden
+
     useEffect(() => {
         if (!planeRegistration) return;
 
@@ -38,7 +42,7 @@ function PlaneGuestbook() {
             .finally(() => setLoading(false));
     }, [planeRegistration]);
 
-    // 2. Neuen Eintrag absenden -> POST /api/guestbookEntries
+
     const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setSaving(true);
@@ -75,7 +79,6 @@ function PlaneGuestbook() {
         }
     };
 
-    // 3. Einzelnen Eintrag löschen -> DELETE /api/guestbookEntries/:id
     const handleDelete = async (id: number) => {
         setDeletingId(id);
         setMessage(null);
@@ -125,56 +128,56 @@ function PlaneGuestbook() {
 
                     <div className="guestbook-main">
                         <div className="guestbook-mainbox">
-                    <form
-                        onSubmit={handleSubmit}
-                        style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "10px",
-                            width: "100%",
-                            marginBottom: "24px",
-                        }}
-                    >
-                        <input
-                            name="flightNumber"
-                            type="text"
-                            maxLength={10}
-                            placeholder="Flight number (optional, max 10 chars, e.g. LH400)"
-                            value={form.flightNumber}
-                            onChange={(e) =>
-                                setForm((prev) => ({ ...prev, flightNumber: e.target.value }))
-                            }
-                            className="input-field"
-                        />
-                        <textarea
-                            name="content"
-                            rows={4}
-                            placeholder={`Write a message for ${planeRegistration}...`}
-                            value={form.content}
-                            onChange={(e) =>
-                                setForm((prev) => ({ ...prev, content: e.target.value }))
-                            }
-                            required
-                            className="input-field"
-                            style={{ resize: "vertical" }}
-                        />
-                        <button className="button" type="submit" disabled={saving}>
-                            {saving ? "Posting..." : "Post Entry"}
-                        </button>
-                    </form>
-                     </div>
-                  </div>
+                            <form
+                                onSubmit={handleSubmit}
+                                style={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    gap: "10px",
+                                    width: "100%",
+                                    marginBottom: "24px",
+                                }}
+                            >
+                                <input
+                                    name="flightNumber"
+                                    type="text"
+                                    maxLength={10}
+                                    placeholder="Flight number (optional, max 10 chars, e.g. LH400)"
+                                    value={form.flightNumber}
+                                    onChange={(e) =>
+                                        setForm((prev) => ({ ...prev, flightNumber: e.target.value }))
+                                    }
+                                    className="input-field"
+                                />
+                                <textarea
+                                    name="content"
+                                    rows={4}
+                                    placeholder={`Write a message for ${planeRegistration}...`}
+                                    value={form.content}
+                                    onChange={(e) =>
+                                        setForm((prev) => ({ ...prev, content: e.target.value }))
+                                    }
+                                    required
+                                    className="input-field"
+                                    style={{ resize: "vertical" }}
+                                />
+                                <button className="button" type="submit" disabled={saving}>
+                                    {saving ? "Posting..." : "Post Entry"}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
 
                     <div className="guestbook-list">
 
 
-                    {loading && <p>Loading entries...</p>}
+                        {loading && <p>Loading entries...</p>}
 
-                    {!loading && entries.length === 0 && (
-                        <p style={{ opacity: 0.7 }}>
-                            No entries yet. Be the first to sign the guestbook!
-                        </p>
-                    )}
+                        {!loading && entries.length === 0 && (
+                            <p style={{ opacity: 0.7, color: "white"}}>
+                                No entries yet. Be the first to sign the guestbook!
+                            </p>
+                        )}
 
                         {!loading && entries.length > 0 && (
                             <ul className="guestbook-entries">

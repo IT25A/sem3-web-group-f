@@ -4,6 +4,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type {MessageState} from "./domain/states.ts";
 
+/**
+ * Ist dafür da, dass man sein Username ändern und löschen kann
+ * @constructor
+ */
 function UserSettings() {
     const navigate = useNavigate();
 
@@ -13,7 +17,7 @@ function UserSettings() {
     const [showConfirmDelete, setShowConfirmDelete] = useState(false);
     const [message, setMessage] = useState<MessageState>(null);
 
-    // 1. Benutzernamen ändern -> PUT /api/users
+
     const handleUpdateName = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setSaving(true);
@@ -36,7 +40,7 @@ function UserSettings() {
             const data = await res.json().catch(() => ({}));
 
             if (!res.ok) {
-                // Fängt 400, 401, 404, 409 (ConflictError) und 500 ab
+
                 setMessage({ type: "error", text: data.error || "Failed to update user." });
                 return;
             }
@@ -50,7 +54,7 @@ function UserSettings() {
         }
     };
 
-    // 2. Benutzer löschen -> DELETE /api/users
+
     const handleDeleteUser = async () => {
         setDeleting(true);
         setMessage(null);
@@ -68,7 +72,6 @@ function UserSettings() {
                 return;
             }
 
-            // Session und Cookie sind gelöscht -> zurück zum Login
             navigate("/login");
         } catch {
             setMessage({ type: "error", text: "Network error." });
@@ -100,7 +103,7 @@ function UserSettings() {
                         </p>
                     )}
 
-                    {/* Formular: Username ändern */}
+
                     <form onSubmit={handleUpdateName} className="settings-form">
                         <h2>Change Username</h2>
                         <input
@@ -117,7 +120,7 @@ function UserSettings() {
                         </button>
                     </form>
 
-                    {/* Bereich: Account löschen */}
+
                     <div className="danger-zone">
                         <h2>Danger Zone</h2>
                         <p>
@@ -135,7 +138,7 @@ function UserSettings() {
                 </div>
             </div>
 
-            {/* Bestätigungs-Pop-up vor dem Löschen */}
+
             {showConfirmDelete && (
                 <div
                     onClick={() => setShowConfirmDelete(false)}

@@ -4,6 +4,10 @@ import Header from "./Header.tsx";
 import { useNavigate } from "react-router-dom";
 import type {MessageState} from "./domain/states.ts";
 
+/**
+ * ist dafür da, damit sich registrierte Nutzer einloggen können
+ * @constructor
+ */
 function LoginPage() {
     const [form, setForm] = useState({ username: "", password: "" });
     const [message, setMessage] = useState<MessageState>(null);
