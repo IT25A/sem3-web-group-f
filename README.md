@@ -26,6 +26,14 @@
 
 ### 1. Install dependencies
 
+#### Root Project
+
+```bash
+npm run install
+```
+
+#### Frontend / Backend module
+
 ```bash
 npm run install:all
 ```
