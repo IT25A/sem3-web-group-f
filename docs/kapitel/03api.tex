@@ -3,14 +3,14 @@
 
 \section{Verwendete Technologien}\label{sec:verwendete-technologien}
 
-Wir haben uns bei der Entwicklung der REST-API für die Verwendung von
-Node.js als Runtime entschieden, sowie für Express.js als Library,
+Wir haben uns bei der Entwicklung der REST-\acrshort{API} für die Verwendung von
+Node.js\footnote{\cite{nodeJSDocs}} als Runtime entschieden, sowie für Express.js\footnote{\cite{expressDocs}} als Library,
 da es Standardtechnologien sind, mit denen wir im Unterricht und in
 früheren Projekten schon Erfahrung sammeln konnten.
 Für die Persistenz der Daten haben wir eine SQLite-Datenbank ausgewählt, da
 hier kein eigener Datenbankserver aufgesetzt werden muss und das
 Setup somit bewusst einfach gehalten wird.
-Zudem nutzen wir Express-Session, was uns die Möglichkeit gibt, den angemeldeten
+Zudem nutzen wir Express-Session\footnote{\cite{expressSessionDocs}}, was uns die Möglichkeit gibt, den angemeldeten
 Nutzer auch beim Neuladen der Website zu persistieren und ihn für
 die Nutzung der Funktionen zu berechtigen.
 
@@ -54,7 +54,7 @@ Gästebucheinträge werden beim Löschen eines Flugzeugs, oder eines Nutzers ebe
 hingegen verhindert die Existenz eines Flugzeugs das Löschen des
 zugehörigen Flugzeugtyps.
 
-\section{\acrshort{API}-Design}
+\section{\acrshort{API}-Design}\label{sec:acrshort{api}-design}
 
 Für das \acrshort{API}-Design haben wir uns am Level 2 des Richardson Maturity
 Models orientiert.
@@ -140,12 +140,10 @@ gelöscht werden können und auch das Datum bei Gästebucheinträgen
 wird der Einfachheit halber durch das System ergänzt.
 
 
-\section{Fazit}\label{sec:fazit-api}
+\section{Zwischenfazit}\label{sec:zwischenfazit-api}
 
 Die Entscheidung zum Wechsel zu JavaScript hat sich im Nachhinein bezahlt gemacht.
 Der größte Vorteil lag im bereits vorhandenen Wissen über die Webprogrammierung in Node.js, welches wir in einem vergangenen
 Projekt sammeln konnten, zudem gibt es zahlreiche Tutorials und Guides, die bei der Implementierung behilflich sind.
 Wir konnten somit eine übersichtliche Codebasis schaffen, die nicht nur bei der Entwicklung und der Einbindung ins Frontend hilfreich war, sondern
 auch von uns erweitert werden kann, sollten wir das wollen.
-Beispielsweise könnte man den sozialen Faktor noch aufbauen und Nutzern die Möglichkeit geben, sich untereinander zu vernetzen, oder
-eine externe \acrshort{API} einbinden, um Flugzeugtypen und Flugzeug nicht manuell erstellen zu müssen.

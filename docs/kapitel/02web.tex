@@ -1,1 +1,84 @@
 \chapter{Frontend-Dokumentation}\label{ch:frontend}
+
+Für das Frontend haben wir uns für die React-Library entschieden
+– aus dem Grund, dass wir bereits einige Erfahrungen aus vorherigen
+Projekten bzw.\ aus den bisherigen Praxisphasen sammeln konnten.
+Des Weiteren haben wir die React-Router-Library verwendet, um Routing zu
+ermöglichen.
+Die Wahl für diese Library fiel, wie beim Framework, auf der Grundlage, dass wir bereits mit ihr gearbeitet haben.
+
+
+\section{Einsatz von React}\label{sec:einsatz-von-react}
+
+Die React-Library zeichnet sich dadurch aus, dass es mit
+wiederverwendbaren Komponenten arbeitet – bei unserer Website wäre
+das z.\ B.\ die Header-Komponente gewesen.
+Dadurch lässt sich in großen Projekten viel Arbeit sparen.
+React nutzt außerdem \acrfull{JSX} bzw.\ \acrfull{TSX}, wodurch sich \acrshort{HTML} direkt in JavaScript schreiben lässt.
+Da der Browser nicht direkt mit \acrshort{JSX} oder \acrshort{TSX} arbeiten kann, muss dieser Code
+vorher übersetzt werden.
+Das geschieht durch einen sogenannten Transpiler, z.\ B.\ Babel.
+React arbeitet zudem mit dem \acrfull{VDOM}; das bedeutet, dass React eine virtuelle Kopie des
+Browser-\acrshort{DOM}s erstellt.
+Wenn sich der State einer Komponente ändert, wird ein neues \acrshort{VDOM} erstellt.
+Dann wird anhand des vorherigen \acrshort{VDOM}s geschaut, welches die geringste Anzahl an benötigten Änderungen
+ist, um auf den neuen Stand zu kommen.
+Anschließend werden genau diese Änderungen am echten \acrshort{DOM} des Browsers durchgeführt.\footnote{\cite{logrocket2025}}
+
+
+\section{Aufbau der Website}\label{sec:aufbau-der-website}
+
+Die Website setzt sich aus einer \texttt{Welcome}-, \texttt{Login}-, \texttt{Register}-,
+\texttt{Dashboard}-, \texttt{Guestbook}- und \texttt{UserSetting}-Page zusammen.
+Der User wird beim Aufrufen der Website auf die \texttt{Welcome}-Page geleitet, wo er
+entscheiden kann, ob er sich einloggen oder registrieren möchte.
+Danach wird er auf die entsprechende Seite weitergeleitet, um sich
+anzumelden bzw.\ zu registrieren.
+Anschließend kann er auf das Dashboard zugreifen, wo ein neuer Flugzeugtyp sowie ein neues
+Flugzeug erstellt werden können.
+Des Weiteren werden dort die bereits erstellten Flugzeuge angezeigt.
+Diese können angeklickt werden, wodurch man zur Guestbook-Seite des entsprechenden Flugzeugs
+geleitet wird.
+Dort kann ein Eintrag – ggf.\ mit der Flugnummer – erstellt werden.
+Außerdem kann man die bereits eingetragenen Entries sehen und seine eigenen auch löschen.
+Im Header ist es zudem möglich, auf die User-Settings zuzugreifen, um seinen Account zu
+löschen oder seinen Namen zu ändern.
+Neben den User-Settings kann man sich auch von der Website ausloggen, wodurch man zurück auf die
+Welcome-Page gelangt.
+
+
+\section{Design der Website}\label{sec:design-der-website}
+
+Beim Design der Website haben wir uns von einigen anderen Seiten
+inspirieren lassen.
+Zum einen haben wir uns beim Titel von Facebook inspirieren lassen und als Hommage einen weißen Schriftzug auf
+blauem Grund gewählt, welcher an das alte Design erinnern soll.
+Das Dashboard wurde von der Träwelling-UI inspiriert.
+Träwelling ist eine Website, die es Nutzern ermöglicht, sich im \acrshort{ÖPNV} einzuchecken
+und dies mit anderen Nutzern zu teilen.
+Dabei haben wir uns zum einen beim allgemeinen Konzept für unsere Website daran orientiert, zum
+anderen war die Darstellung der Check-ins eine Inspirationsquelle –
+also dass die Flugzeuge in einer Blase als Liste dargestellt werden.
+Der Header wurde ebenfalls von Träwelling inspiriert.
+Wir haben uns dafür entschieden, dass unsere Website auf Englisch ist, um eine
+möglichst internationale Userbase zu erreichen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{bilder/traewelling}
+    \caption{Dashboard der Website Träwelling, die als Inspiration für unser Dashboard diente. Quelle: \url{https://traewelling.de/}}
+    \label{fig:dashboard}
+\end{figure}
+Unser \acrshort{CSS}-Design hatten wir in die Datei \texttt{App.css} ausgelagert.
+
+
+\section{Zwischenfazit}\label{sec:zwischenfazit-web}
+
+Im Endeffekt hätten wir im Frontend einige Sachen besser machen
+können – zum einen, dass wir Komponenten stärker hätten nutzen
+können, anstatt nur für den Header.
+Allerdings wäre eine stärkere Nutzung bei einem Projekt dieser Größe nicht unbedingt notwendig
+gewesen.
+Abschließend könnte man sagen, dass die Wahl der React-Library eine recht gute Entscheidung war: Da unsere Einträge
+häufig aktualisiert werden, ist das \acrshort{VDOM}-Feature hier eine gute
+Unterstützung, um Ressourcen zu schonen.
