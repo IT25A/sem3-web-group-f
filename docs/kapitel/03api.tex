@@ -14,6 +14,7 @@ Zudem nutzen wir Express-Session\footnote{\cite{expressSessionDocs}}, was uns di
 Nutzer auch beim Neuladen der Website zu persistieren und ihn für
 die Nutzung der Funktionen zu berechtigen.
 
+
 \section{Entscheidung gegen Kotlin}\label{sec:entscheidung-gegen-kotlin}
 
 Wir hatten zunächst geplant für die \acrshort{API}-Entwicklung die
@@ -22,6 +23,7 @@ Routingfunktion zu nutzen.
 In der Umsetzung stellte uns insbesondere das Datenbankframework Exposed jedoch vor zahlreiche
 Herausforderungen, die uns schlussendlich dazu veranlassten, eine
 alternative Implementation in JavaScript umzusetzen.
+
 
 \section{Aufbau}\label{sec:aufbau}
 
@@ -40,7 +42,6 @@ Die Authentifizierung ist ein Sonderfall, da hier keine CRUD-Funktion benötigt 
 eine Router-Datei vorliegt, die für das Anmelden, Abmelden und das
 Anzeigen des aktuellen Nutzers übernimmt.
 
-
 \subsection{Datenbank}\label{subsec:datenbank}
 
 Wie bereits eingangs erwähnt, haben wir uns für eine SQLite-Datenbank
@@ -54,6 +55,7 @@ Gästebucheinträge werden beim Löschen eines Flugzeugs, oder eines Nutzers ebe
 hingegen verhindert die Existenz eines Flugzeugs das Löschen des
 zugehörigen Flugzeugtyps.
 
+
 \section{\acrshort{API}-Design}\label{sec:acrshort{api}-design}
 
 Für das \acrshort{API}-Design haben wir uns am Level 2 des Richardson Maturity
@@ -63,7 +65,7 @@ Level eingeteilt.\footnote{\cite{martinfowlerRichardsonMaturity}}
 
 \begin{itemize}
     \item Level 0: Hier gibt es nur einen Endpunkt, der alle Anfragen entgegennimmt.
-	Die gewünschte Operation wird im Body des Requests definiert.
+    Die gewünschte Operation wird im Body des Requests definiert.
 
     \item Level 1: Jede Ressource hat einen eigenen Endpunkt, dieser nimmt aber nach wie vor jede Anfrage entgegen.
 
@@ -93,43 +95,42 @@ da der begrenzte Umfang unserer Webapp den zusätzlichen Aufwand
 nicht rechtfertigt.
 
 \begin{table}
-	\centering
-	\small
-	\begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l X@{}}
         \toprule
-		\textbf{Methode} & \textbf{Pfad}                          & \textbf{Bedeutung}                \\
-		\midrule
-		% Nutzer
-		POST             & \texttt{/api/users}                    & Nutzer anlegen                    \\
-		DELETE           & \texttt{/api/users}                    & Nutzer löschen                    \\
-		\addlinespace
-		% Authentifizierung
-		POST             & \texttt{/auth/login}                   & Nutzer anmelden                   \\
-		POST             & \texttt{/auth/logout}                  & Nutzer abmelden                   \\
-		GET              & \texttt{/auth/session}                 & Angemeldeten Nutzer anzeigen      \\
-		\addlinespace
-		% Flugzeugtypen
-		POST             & \texttt{/api/planeType}                & Flugzeugtyp anlegen               \\
-		GET              & \texttt{/api/planeType}                & Alle Flugzeugtypen anzeigen       \\
-		GET              & \texttt{/api/planeType/:icaoName}      & Einen Flugzeugtyp anzeigen        \\
-		DELETE           & \texttt{/api/planeType/:icaoName}      & Flugzeugtyp löschen               \\
-		\addlinespace
-		% Flugzeuge
-		POST             & \texttt{/api/planes}                   & Flugzeug anlegen                  \\
-		GET              & \texttt{/api/planes}                   & Alle Flugzeuge anzeigen           \\
-		GET              & \texttt{/api/planes/:registration}     & Ein Flugzeug anzeigen             \\
-		DELETE           & \texttt{/api/planes/:registration}     & Flugzeug löschen                  \\
-		\addlinespace
-		% Gästebuch
-		POST             & \texttt{/api/guestbookEntries}         & Eintrag anlegen                   \\
-		GET              & \texttt{/api/guestbookEntries}         & Alle Einträge anzeigen            \\
-		GET              & \texttt{/api/guestbookEntries/:id}     & Einen Eintrag anzeigen            \\
-		GET              & \texttt{/api/guestbookEntries/user/:id} & Einträge eines Nutzers anzeigen  \\
-		DELETE           & \texttt{/api/guestbookEntries/:id}     & Eintrag löschen                   \\
-		\bottomrule
-	\end{tabularx}
-	\caption{Übersicht über die API-Endpunkte nach Methode und Pfad}
-	\label{tab:api-endpoints}
+        \textbf{Methode} & \textbf{Pfad}                      & \textbf{Bedeutung}                     \\
+        \midrule
+        % Nutzer
+        POST               & \texttt{/api/users}                & Nutzer anlegen                         \\
+        DELETE             & \texttt{/api/users}                & Nutzer löschen                         \\
+        \addlinespace
+        % Authentifizierung
+        POST               & \texttt{/auth/login}               & Nutzer anmelden                        \\
+        POST               & \texttt{/auth/logout}              & Nutzer abmelden                        \\
+        GET                & \texttt{/auth/session}             & Angemeldeten Nutzer anzeigen           \\
+        \addlinespace
+        % Flugzeugtypen
+        POST               & \texttt{/api/planeType}            & Flugzeugtyp anlegen                    \\
+        GET                & \texttt{/api/planeType}            & Alle Flugzeugtypen anzeigen            \\
+        GET                & \texttt{/api/planeType/:icaoName}  & Einen Flugzeugtyp anzeigen             \\
+        DELETE             & \texttt{/api/planeType/:icaoName}  & Flugzeugtyp löschen                    \\
+        \addlinespace
+        % Flugzeuge
+        POST               & \texttt{/api/planes}               & Flugzeug anlegen                       \\
+        GET                & \texttt{/api/planes}               & Alle Flugzeuge anzeigen                \\
+        GET                & \texttt{/api/planes/:registration} & Ein Flugzeug anzeigen                  \\
+        DELETE             & \texttt{/api/planes/:registration} & Flugzeug löschen                       \\
+        \addlinespace
+        % Gästebuch
+        GET                & \texttt{/api/guestbookEntries}     & Alle Einträge eines Flugzeugs anzeigen \\
+        POST               & \texttt{/api/guestbookEntries}     & Eintrag anlegen                        \\
+        GET                & \texttt{/api/guestbookEntries}     & Alle Einträge anzeigen                 \\
+        DELETE             & \texttt{/api/guestbookEntries/:id} & Eintrag löschen                        \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Übersicht über die API-Endpunkte nach Methode und Pfad}
+    \label{tab:api-endpoints}
 \end{table}
 
 Eine Entscheidung ist an dieser Stelle erwähnenswert, da bei
