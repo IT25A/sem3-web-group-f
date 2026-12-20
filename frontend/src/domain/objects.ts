@@ -11,6 +11,7 @@ export interface PlaneType {
 export interface GuestbookEntry {
     id: number;
     userId: number;
+    username: string;
     content: string;
     planeRegistration: string;
     date: string;

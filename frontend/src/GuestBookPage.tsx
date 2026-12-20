@@ -104,7 +104,7 @@ function PlaneGuestbook() {
     return (
         <>
             <Header />
-            <div className="container">
+            <div className="container-Dash">
                 <div className="box" style={{ maxWidth: "600px", width: "100%" }}>
                     <button
                         className="button"
@@ -123,7 +123,8 @@ function PlaneGuestbook() {
                         </p>
                     )}
 
-                    {/* Formular für neuen Eintrag */}
+                    <div className="guestbook-main">
+                        <div className="guestbook-mainbox">
                     <form
                         onSubmit={handleSubmit}
                         style={{
@@ -161,9 +162,11 @@ function PlaneGuestbook() {
                             {saving ? "Posting..." : "Post Entry"}
                         </button>
                     </form>
+                     </div>
+                  </div>
 
-                    {/* Liste der bisherigen Einträge */}
-                    <h2>Entries</h2>
+                    <div className="guestbook-list">
+
 
                     {loading && <p>Loading entries...</p>}
 
@@ -173,54 +176,39 @@ function PlaneGuestbook() {
                         </p>
                     )}
 
-                    {!loading && entries.length > 0 && (
-                        <ul style={{ listStyle: "none", padding: 0, width: "100%" }}>
-                            {entries.map((entry) => (
-                                <li
-                                    key={entry.id}
-                                    style={{
-                                        padding: "12px",
-                                        borderBottom: "1px solid #ccc",
-                                        textAlign: "left",
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            display: "flex",
-                                            justifyContent: "space-between",
-                                            alignItems: "center",
-                                            marginBottom: "6px",
-                                            fontSize: "0.85em",
-                                            opacity: 0.75,
-                                        }}
-                                    >
-                                        <span>
-                                            <strong>{`User #${entry.userId}`}</strong>
-                                            {entry.flightNumber && ` • Flight ${entry.flightNumber}`}
-                                        </span>
-                                        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                                            {entry.date && (
-                                                <span>
-                                                    {new Date(entry.date).toLocaleString()}
-                                                </span>
-                                            )}
-                                            <button
-                                                className="button"
-                                                type="button"
-                                                disabled={deletingId === entry.id}
-                                                onClick={() => handleDelete(entry.id)}
-                                            >
-                                                {deletingId === entry.id ? "Deleting..." : "Delete"}
-                                            </button>
+                        {!loading && entries.length > 0 && (
+                            <ul className="guestbook-entries">
+                                {entries.map((entry) => (
+                                    <li key={entry.id} className="guestbook-entry">
+                                        <div className="guestbook-entry-header">
+                    <span>
+                        <strong>{`${entry.username}`}</strong>
+                        {entry.flightNumber && ` • Flight ${entry.flightNumber}`}
+                    </span>
+                                            <div className="guestbook-entry-actions">
+                                                {entry.date && (
+                                                    <span>
+                                {new Date(entry.date).toLocaleDateString()}
+                            </span>
+                                                )}
+                                                <button
+                                                    className="button"
+                                                    type="button"
+                                                    disabled={deletingId === entry.id}
+                                                    onClick={() => handleDelete(entry.id)}
+                                                >
+                                                    {deletingId === entry.id ? "Deleting..." : "Delete"}
+                                                </button>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-                                        {entry.content}
-                                    </p>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
+                                        <p className="guestbook-entry-content">
+                                            {entry.content}
+                                        </p>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
                 </div>
             </div>
         </>

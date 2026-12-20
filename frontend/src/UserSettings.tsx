@@ -82,13 +82,12 @@ function UserSettings() {
         <>
             <Header />
 
-            <div className="container">
-                <div className="box" style={{ maxWidth: "450px", width: "100%" }}>
+            <div className="settings-container">
+                <div className="settings-box">
                     <button
-                        className="button"
+                        className="button settings-back-btn"
                         type="button"
                         onClick={() => navigate(-1)}
-                        style={{ alignSelf: "flex-start", marginBottom: "12px" }}
                     >
                         ← Back
                     </button>
@@ -102,16 +101,7 @@ function UserSettings() {
                     )}
 
                     {/* Formular: Username ändern */}
-                    <form
-                        onSubmit={handleUpdateName}
-                        style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "10px",
-                            width: "100%",
-                            marginBottom: "28px",
-                        }}
-                    >
+                    <form onSubmit={handleUpdateName} className="settings-form">
                         <h2>Change Username</h2>
                         <input
                             name="username"
@@ -128,19 +118,13 @@ function UserSettings() {
                     </form>
 
                     {/* Bereich: Account löschen */}
-                    <div
-                        style={{
-                            borderTop: "1px solid #ccc",
-                            paddingTop: "20px",
-                            width: "100%",
-                        }}
-                    >
+                    <div className="danger-zone">
                         <h2>Danger Zone</h2>
-                        <p style={{ fontSize: "0.9em", opacity: 0.8 }}>
+                        <p>
                             Deleting your account is permanent and cannot be undone.
                         </p>
                         <button
-                            className="button"
+                            className="button button-danger"
                             type="button"
                             onClick={() => setShowConfirmDelete(true)}
                             disabled={deleting}
@@ -155,37 +139,15 @@ function UserSettings() {
             {showConfirmDelete && (
                 <div
                     onClick={() => setShowConfirmDelete(false)}
-                    style={{
-                        position: "fixed",
-                        inset: 0,
-                        backgroundColor: "rgba(0, 0, 0, 0.5)",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        zIndex: 1000,
-                    }}
+                    className="modal-overlay"
                 >
                     <div
                         onClick={(e) => e.stopPropagation()}
-                        className="box"
-                        style={{
-                            backgroundColor: "#fff",
-                            padding: "24px",
-                            borderRadius: "10px",
-                            minWidth: "300px",
-                        }}
+                        className="modal-box"
                     >
                         <h2>Confirm Delete</h2>
                         <p>Are you sure you want to permanently delete your account?</p>
-                        <div style={{ display: "flex", gap: "10px", marginTop: "12px" }}>
-                            <button
-                                className="button"
-                                type="button"
-                                onClick={handleDeleteUser}
-                                disabled={deleting}
-                            >
-                                {deleting ? "Deleting..." : "Yes, Delete"}
-                            </button>
+                        <div className="modal-actions">
                             <button
                                 className="button"
                                 type="button"
@@ -193,6 +155,14 @@ function UserSettings() {
                                 disabled={deleting}
                             >
                                 Cancel
+                            </button>
+                            <button
+                                className="button button-danger"
+                                type="button"
+                                onClick={handleDeleteUser}
+                                disabled={deleting}
+                            >
+                                {deleting ? "Deleting..." : "Yes, Delete"}
                             </button>
                         </div>
                     </div>
