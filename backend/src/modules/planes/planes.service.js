@@ -2,6 +2,7 @@ const { run, get, all } = require("../../database");
 
 class ConflictError extends Error {}
 class InvalidTypeError extends Error {}
+class ForbiddenError extends Error {}
 
 const SELECT_PLANE = `
   SELECT p.registration, p.type, t.manufacturer
@@ -9,15 +10,16 @@ const SELECT_PLANE = `
 
 
 /**
- * Creates a new Plane
+ * Creates new plane
  * @param param0
  * @param param0.registration
  * @param param0.type
- * @returns promise of the created plane
+ * @param param0.userId
+ * @returns {Promise<unknown>}
  */
-async function createPlane({ registration, type }) {
+async function createPlane({ registration, type, userId }) {
 	try {
-		await run("INSERT INTO Planes (registration, type) VALUES (?, ?)", [registration, type]);
+		await run("INSERT INTO Planes (registration, type, userId) VALUES (?, ?, ?)", [registration, type, userId]);
 		return await findByRegistration(registration);
 	}
 	catch (err) {
@@ -49,13 +51,22 @@ async function findAll() {
 }
 
 /**
- * Deletes a plane identified by its registration
+ * Deletes plane if created by user
  * @param registration
- * @returns a promise with the ID of th deleted plane and the number of changes
+ * @param userId
+ * @returns {Promise<{registration: *, changes: *}>}
  */
-async function deletePlane(registration) {
-	const { changes } = await run("DELETE FROM Planes WHERE registration = ?", [registration]);
+async function deletePlane(registration, userId) {
+	const plane = await get("SELECT registration, userId FROM Planes WHERE registration = ?", [registration]);
+	if (!plane) {
+		return { registration, changes: 0 };
+	}
+	if (plane.userId !== userId) {
+		throw new ForbiddenError("You can only delete your own plane");
+	}
+
+	const { changes } = await run("DELETE FROM Planes WHERE registration = ? AND userId = ?", [registration, userId]);
 	return { registration, changes };
 }
 
-module.exports = { createPlane, findByRegistration, findAll, deletePlane, ConflictError, InvalidTypeError };
+module.exports = { createPlane, findByRegistration, findAll, deletePlane, ConflictError, InvalidTypeError, ForbiddenError };

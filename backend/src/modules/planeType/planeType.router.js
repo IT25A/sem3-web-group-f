@@ -17,7 +17,7 @@ router.post("/",  async (req, res) => {
 		return res.status(400).json({ error: "IcaoName (max 4 chars) and manufacturer are required" });
 	}
 	try {
-		const type = await service.createPlaneType({ icaoName: code, manufacturer: maker });
+		const type = await service.createPlaneType({ icaoName: code, manufacturer: maker, userId: req.session.userId });
 		res.status(201).json(type);
 	}
 	catch (err) {
@@ -68,7 +68,7 @@ router.delete("/:icaoName", async (req, res) => {
 	}
 
 	try {
-		const result = await service.deletePlaneType(req.params.icaoName.toUpperCase());
+		const result = await service.deletePlaneType(req.params.icaoName.toUpperCase(), req.session.userId);
 		if (result.changes === 0) {
 			return res.status(404).json({ error: "Plane type not found" });
 		}
@@ -77,6 +77,9 @@ router.delete("/:icaoName", async (req, res) => {
 	catch (err) {
 		if (err instanceof service.InUseError) {
 			return res.status(409).json({ error: err.message });
+		}
+		if (err instanceof service.ForbiddenError) {
+			return res.status(403).json({ error: err.message });
 		}
 		console.error("Delete plane type error:", err);
 		res.status(500).json({ error: "Failed to delete plane type" });

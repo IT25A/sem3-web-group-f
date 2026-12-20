@@ -16,7 +16,7 @@ router.post("/", async (req, res) => {
 		return res.status(400).json({ error: "Registration (max 6 characters) and type are required" });
 	}
 	try {
-		const plane = await service.createPlane({ registration: reg, type: typeCode });
+		const plane = await service.createPlane({ registration: reg, type: typeCode, userId: req.session.userId });
 		res.status(201).json(plane);
 	}
 	catch (err) {
@@ -70,13 +70,16 @@ router.delete("/:registration",  async (req, res) => {
 	}
 
 	try {
-		const result = await service.deletePlane(req.params.registration.toUpperCase());
+		const result = await service.deletePlane(req.params.registration.toUpperCase(), req.session.userId);
 		if (result.changes === 0) {
 			return res.status(404).json({ error: "Plane not found" });
 		}
 		res.status(200).json({ success: true });
 	}
 	catch (err) {
+		if (err instanceof service.ForbiddenError) {
+			return res.status(403).json({ error: err.message });
+		}
 		console.error("Delete plane error:", err);
 		res.status(500).json({ error: "Failed to delete plane" });
 	}
